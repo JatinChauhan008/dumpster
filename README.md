@@ -19,7 +19,7 @@ Browsers block it when `index.html` is opened straight from a folder, so files o
 
 ## Playlists and suggestions from seniors
 
-Add them to the subject's `youtube` and `suggestions` lists in `subjects.js`. The top of that file shows the format. Then run `node build.js`, so visitors get the new version.
+Add them to the subject's `youtube` and `suggestions` lists in `subjects.js`. They show on the subject's "Suggested playlists" tab, each with YouTube's preview picture and its `note` as advice. The top of that file shows the format. Then run `node build.js`, so visitors get the new version.
 
 ## Drop material page
 

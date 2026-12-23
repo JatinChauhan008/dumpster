@@ -44,7 +44,7 @@ const lockIcon = () => el("i", { className: "lock", role: "img", "aria-label": "
 // Locked subjects aren't links.
 function subjectRow(s, showWhere) {
   const open = isOpen(s);
-  return el("li", {}, el(open ? "a" : "div", open ? { className: "subject", href: linkTo(s) } : { className: "subject locked" },
+  return el("li", {}, el(open ? "a" : "div", open ? { className: "subject", href: openLink(s) } : { className: "subject locked" },
     el("span", {}, s.name),
     el("small", {}, showWhere ? whereIs(s) : s.closed ? "" : countText(s), ...(open ? [] : [lockIcon()]))));
 }
@@ -102,36 +102,52 @@ function branchPage(b) {
     })));
 }
 
-const playlistRow = (y) => el("li", { className: "file" }, el("div", {},
-  el("a", { href: y.url, target: "_blank", rel: "noopener" }, y.title || y.url),
-  ...(y.note ? [el("small", {}, y.note)] : [])));
-const tipRow = (t) => el("li", { className: "tip" }, el("p", {}, t.text), ...(t.by ? [el("small", {}, t.by)] : []));
+const withUnit = (x, text) => (x.unit ? `Unit ${x.unit}: ${text}` : text);
+// A square card with YouTube's preview picture. The advice (`note` in subjects.js) shows only if there is some.
+function videoCard(y) {
+  const url = new URL(y.url), list = url.searchParams.get("list");
+  const id = list ? COVERS[list] : url.searchParams.get("v") || (url.hostname === "youtu.be" ? url.pathname.slice(1) : "");
+  const cover = el("span", { className: "cover" }, el("b", {}, list ? "Playlist" : "Video"));
+  if (id) cover.prepend(el("img", { alt: "", loading: "lazy", referrerPolicy: "no-referrer", onerror() { this.remove(); }, src: `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` }));
+  return el("li", {}, el("a", { className: "video", href: y.url, target: "_blank", rel: "noopener" },
+    cover, el("strong", {}, withUnit(y, y.title || "Watch on YouTube")), ...(y.note ? [el("small", {}, y.note)] : [])));
+}
+const tipRow = (t) => el("li", { className: "tip" }, el("p", {}, withUnit(t, t.text)), ...(t.by ? [el("small", {}, t.by)] : []));
 
-function subjectPage(s) {
-  const playlists = (s.youtube || []).filter((y) => /^https:\/\//.test(y.url || ""));
-  const tips = s.suggestions || [];
-  const units = [...new Set([...playlists, ...tips].map((x) => x.unit).filter(Boolean))].sort((a, b) => a - b);
-  const general = playlists.filter((y) => !y.unit);
+const playlistsLink = (s) => linkTo(s) + "/playlists";
+// Subjects that only have playlists so far open on that tab.
+const openLink = (s) => (!s.count && isOpen(s) ? playlistsLink(s) : linkTo(s));
+
+function subjectPage(s, showPlaylists) {
   const jump = el("nav", { className: "jump", ariaLabel: "Sections" });
+  const tab = (text, href, on) => el("a", { href, ...(on && { "aria-current": "page" }) }, text);
   document.title = `${s.name} | ${SITE.title}`;
   main.replaceChildren(
     el("a", { className: "back", href: only ? "#/" : s.branch.href }, only ? "← All subjects" : `← ${s.branch.name}`),
     el("h1", {}, s.name + " ", el("span", {}, whereIs(s))),
-    jump,
-    ...units.map((u) => el("section", { className: "group unit" }, el("h2", {}, `Unit ${u}`), el("ul", {},
-      ...playlists.filter((y) => y.unit === u).map(playlistRow),
-      ...tips.filter((t) => t.unit === u).map(tipRow)))),
-    ...s.groups.map((g) => (g.subs ? splitSection(g) : section(g.group, g.files.map((f) => fileRow(f))))),
-    ...(general.length || !units.length ? [section("YouTube", general.map(playlistRow))] : []),
-    section("Suggestions from seniors", tips.filter((t) => !t.unit).map(tipRow)),
+    el("nav", { className: "tabs", ariaLabel: "Files or playlists" },
+      tab("Files", linkTo(s), !showPlaylists), tab("Suggested playlists", playlistsLink(s), showPlaylists)),
+    ...(showPlaylists ? [] : [jump]),
+    ...(showPlaylists ? playlistSections(s) : s.groups.map((g) => (g.subs ? splitSection(g) : section(g.group, g.files.map((f) => fileRow(f)))))),
     el("p", { className: "empty" }, "Have something to add? ",
       el("a", { href: linkTo(s).replace("#/", "#/drop/") }, "Drop material for this subject")));
   // Buttons, not links: the address after # already says which page this is.
   for (const g of main.querySelectorAll(".group")) {
-    const n = g.querySelectorAll(g.classList.contains("unit") ? ".file" : "li").length;
-    if (n || g.classList.contains("unit")) jump.append(el("button", { type: "button", className: "pill", onclick: () => g.scrollIntoView() },
-      g.querySelector("h2").textContent, ...(n ? [el("small", {}, String(n))] : [])));
+    const n = g.querySelectorAll("li").length;
+    if (n) jump.append(el("button", { type: "button", className: "pill", onclick: () => g.scrollIntoView() },
+      g.querySelector("h2").textContent, el("small", {}, String(n))));
   }
+}
+
+// One grid of cards in unit order, then the tips.
+function playlistSections(s) {
+  const byUnit = (list) => [...list].sort((a, b) => (a.unit || 99) - (b.unit || 99));
+  const videos = byUnit((s.youtube || []).filter((y) => /^https:\/\//.test(y.url || "")));
+  const tips = byUnit(s.suggestions || []);
+  return [
+    videos.length ? el("ul", { className: "videos" }, ...videos.map(videoCard)) : el("p", { className: "none" }, "No playlists yet."),
+    ...(tips.length ? [section("Suggestions from seniors", tips.map(tipRow))] : []),
+  ];
 }
 
 // PYQs: Endsems and Midsems, each split by year if it has year folders.
@@ -273,9 +289,9 @@ function render() {
   if (reading) return readerPage(reading);
   if (/^#\/drop(\/|$)/.test(location.hash))
     return dropPage(subjects.find((s) => linkTo(s).replace("#/", "#/drop/") === location.hash)?.key);
-  const subject = subjects.find((s) => linkTo(s) === location.hash && !s.closed);
+  const subject = subjects.find((s) => !s.closed && (linkTo(s) === location.hash || playlistsLink(s) === location.hash));
   const branch = branches.find((b) => b.href === location.hash.toLowerCase());
-  subject ? subjectPage(subject) : branch ? branchPage(branch) : home();
+  subject ? subjectPage(subject, playlistsLink(subject) === location.hash) : branch ? branchPage(branch) : home();
 }
 
 document.getElementById("theme").addEventListener("click", () => {

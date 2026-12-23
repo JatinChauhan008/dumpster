@@ -85,6 +85,10 @@ a.subject:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .subject .lock { width: 15px; height: 15px; margin-left: 8px; vertical-align: -2px; }
 .subject.locked { color: var(--muted); cursor: not-allowed; }
 
+.tabs { display: flex; gap: 28px; margin-top: 36px; border-bottom: 1px solid var(--line); }
+.tabs a { padding: 12px 0; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--muted); font-size: 1.1rem; font-weight: 500; text-decoration: none; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { color: var(--ink); border-color: var(--ink); }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 16px; }
 .jump .pill { padding-inline: 16px; }
 .jump small { margin-left: 8px; }
@@ -103,7 +107,17 @@ a.subject:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .file > div a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tip { padding: 12px 0; }
 .tip p { white-space: pre-line; overflow-wrap: anywhere; }
-.unit .tip { margin-top: 8px; padding: 12px 18px; border: 0; border-radius: 14px; background: var(--panel); color: var(--body); }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.tabs + .videos, .tabs + .none { margin-block: 32px 40px; }
+.videos li { display: flex; }
+.video { display: flex; flex: 1; flex-direction: column; min-width: 0; aspect-ratio: 1; background: var(--panel); border-radius: 18px; text-decoration: none; transition: background .15s; }
+.video:hover { background: var(--panel-hover); }
+.cover { position: relative; flex: none; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px 18px 0 0; background: var(--panel-hover); }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover b { position: absolute; right: 8px; bottom: 8px; padding: 2px 9px; color: #fff; background: rgb(13 17 23 / .85); border-radius: 99px; font-size: .75rem; font-weight: 500; }
+.video strong { padding: 12px 14px 0; font-size: .95rem; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.video small { padding: 6px 14px 14px; font-size: .85rem; line-height: 1.4; }
+.video strong:last-child { padding-bottom: 14px; }
 .empty { margin-top: 24px; }
 .results { margin-bottom: 40px; }
 
@@ -130,6 +144,8 @@ footer { padding-block: 24px; border-top: 1px solid var(--line); color: var(--mu
   .branch { min-height: 0; }
   .sem, .drop { padding: 22px 20px; }
   .group { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 28px; }
+  .videos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+  .tabs { gap: 22px; }
 }
 @media (max-width: 420px) { .brand { font-size: 1rem; } .brand img { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
