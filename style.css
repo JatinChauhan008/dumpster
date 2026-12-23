@@ -34,6 +34,8 @@ a { color: inherit; }
 
 header { display: flex; align-items: center; gap: 12px; padding-block: 16px; }
 .brand { margin-right: auto; font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.brand img { margin-right: 10px; vertical-align: -7px; }
+.brand span { color: var(--muted); }
 #search { width: min(300px, 100%); min-width: 0; min-height: 44px; padding: 8px 20px; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid transparent; border-radius: 99px; }
 #search::placeholder { color: var(--muted); opacity: 1; }
 #theme { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--ink); background: none; border: 0; border-radius: 50%; cursor: pointer; }
@@ -109,7 +111,7 @@ footer { padding-block: 24px; border-top: 1px solid var(--line); color: var(--mu
   header, main, footer { padding-inline: 20px; }
   header { flex-wrap: wrap; gap: 12px 4px; }
   .brand { font-size: 1.05rem; }
-  header .pill { padding-inline: 14px; font-size: .9rem; }
+  header .pill { padding-inline: 12px; font-size: .9rem; }
   .download { padding-inline: 14px; font-size: .9rem; }
   #search { order: 1; width: 100%; }
   main { padding-block: 32px 64px; }
@@ -119,4 +121,5 @@ footer { padding-block: 24px; border-top: 1px solid var(--line); color: var(--mu
   .sem, .drop { padding: 22px 20px; }
   .group { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 28px; }
 }
+@media (max-width: 420px) { .brand { font-size: 1rem; } .brand img { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

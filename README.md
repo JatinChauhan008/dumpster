@@ -1,4 +1,4 @@
-# Branch Resources
+# DumpsterDTU.com
 
 A static website for sharing study material. No login, ads, tracking or server.
 

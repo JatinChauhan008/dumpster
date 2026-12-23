@@ -1,6 +1,10 @@
 const main = document.getElementById("main");
 const search = document.getElementById("search");
-document.getElementById("brand").textContent = SITE.title;
+// The part after the dot, like ".com", is shown in grey.
+const [, siteName, siteEnding] = SITE.title.match(/^(.*?)(\.\w+)?$/);
+document.getElementById("brand").append(
+  Object.assign(new Image(28, 28), { src: "icon.svg", alt: "" }), siteName,
+  Object.assign(document.createElement("span"), { textContent: siteEnding || "" }));
 
 // Small DOM helper. Text always goes in as text, never as HTML.
 function el(tag, props = {}, ...children) {

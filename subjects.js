@@ -8,7 +8,7 @@
 //   suggestions = tips from seniors, like { text: "Start with the PYQs.", by: "Name, batch of 2025" }
 //                 ("by" is optional; separate several entries with commas)
 const SITE = {
-  title: "Branch Resources",
+  title: "DumpsterDTU.com",
   tagline: "Syllabus, notes, PYQs, assignments and books for every branch. No login, no ads.",
   // Storage for the "Drop material" page. Leave empty to keep uploads closed.
   // The key must be the PUBLISHABLE one. Never put a secret or service_role key here.
