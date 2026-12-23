@@ -1,0 +1,83 @@
+// Edit this file to change names. Then run:  node build.js
+//   name   = what students see (change it whenever you like)
+//   folder = where that subject's files live, inside materials/sem-N/
+//   youtube     = playlists, like { title: "Full course", url: "https://www.youtube.com/playlist?list=..." }
+//   suggestions = tips from seniors, like { text: "Start with the PYQs.", by: "Name, batch of 2025" }
+//                 ("by" is optional; separate several entries with commas)
+const SITE = {
+  title: "SE Resources",
+  tagline: "Notes, previous year papers, assignments and books for Software Engineering, semesters 1 to 4.",
+  // Storage for the "Drop material" page. Leave empty to keep uploads closed.
+  // The key must be the PUBLISHABLE one. Never put a secret or service_role key here.
+  upload: { url: "", key: "" },
+  semesters: [
+    { number: 1, subjects: [
+      { name: "Subject 1", folder: "subject-1",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 2", folder: "subject-2",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 3", folder: "subject-3",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 4", folder: "subject-4",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 5", folder: "subject-5",
+        youtube: [],
+        suggestions: [] },
+    ]},
+    { number: 2, subjects: [
+      { name: "Subject 1", folder: "subject-1",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 2", folder: "subject-2",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 3", folder: "subject-3",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 4", folder: "subject-4",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 5", folder: "subject-5",
+        youtube: [],
+        suggestions: [] },
+    ]},
+    { number: 3, subjects: [
+      { name: "Subject 1", folder: "subject-1",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 2", folder: "subject-2",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 3", folder: "subject-3",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 4", folder: "subject-4",
+        youtube: [],
+        suggestions: [] },
+      { name: "Subject 5", folder: "subject-5",
+        youtube: [],
+        suggestions: [] },
+    ]},
+    { number: 4, subjects: [
+      { name: "Object Oriented Software Engineering", folder: "object-oriented-software-engineering",
+        youtube: [],
+        suggestions: [] },
+      { name: "Machine Learning", folder: "machine-learning",
+        youtube: [],
+        suggestions: [] },
+      { name: "Computer System and Architecture", folder: "computer-system-and-architecture",
+        youtube: [],
+        suggestions: [] },
+      { name: "Database Management Systems", folder: "database-management-systems",
+        youtube: [],
+        suggestions: [] },
+      { name: "Algorithm Design and Analysis", folder: "algorithm-design-and-analysis",
+        youtube: [],
+        suggestions: [] },
+    ]},
+  ],
+};
