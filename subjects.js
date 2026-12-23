@@ -9,6 +9,9 @@
 //                 ("by" is optional; separate several entries with commas)
 //   Playlists and suggestions can also have  unit: 1  to show under "Unit 1" on the subject's page,
 //   and playlists can have  note: "Videos 1-6"  to show below the title.
+//
+// locked = semesters to keep closed even if they have material. Remove a number to open that semester.
+//   Semesters with no material are always locked.
 const SITE = {
   title: "Dumpster",
   tagline: "Syllabus, notes, PYQs, assignments and books for DTU Software Engineering. No login, no ads.",
@@ -16,7 +19,7 @@ const SITE = {
   // The key must be the PUBLISHABLE one. Never put a secret or service_role key here.
   upload: { url: "", key: "" },
   branches: [
-    { code: "SE", name: "Software Engineering", semesters: {
+    { code: "SE", name: "Software Engineering", locked: [1, 3, 5, 6, 7, 8], semesters: {
       1: [
         { name: "Mathematics-I", folder: "mathematics-1",
           youtube: [
@@ -92,7 +95,11 @@ const SITE = {
             { text: "You can learn the concepts from anyone, but do solve the Neso Academy questions. They are very important." },
           ] },
       ],
-      2: [],
+      2: [
+        { name: "Programming Fundamentals", folder: "programming-fundamentals", youtube: [], suggestions: [] },
+        { name: "Fundamentals of Software Engineering", folder: "fundamentals-of-software-engineering", youtube: [], suggestions: [] },
+        { name: "Computer Workshop", folder: "computer-workshop", youtube: [], suggestions: [] },
+      ],
       3: [
         { name: "Digital System Design", folder: "digital-system-design",
           youtube: [

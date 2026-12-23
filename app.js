@@ -18,7 +18,7 @@ const branches = SITE.branches.map((b) => ({ ...b, href: "#/" + b.code.toLowerCa
 const subjects = SITE.branches.flatMap((b, i) => Object.entries(b.semesters).flatMap(([sem, list]) => list.map((s) => {
   const key = `${b.code.toLowerCase()}/sem-${sem}/${s.folder}`;
   const groups = FILES[key] || [];
-  return { ...s, key, sem: Number(sem), branch: branches[i], groups, count: groups.reduce((n, g) => n + g.files.length, 0) };
+  return { ...s, key, sem: Number(sem), closed: (b.locked || []).includes(Number(sem)), branch: branches[i], groups, count: groups.reduce((n, g) => n + g.files.length, 0) };
 })));
 
 // With a single branch, its semesters are the home page and there is no list of branches.
@@ -36,17 +36,17 @@ function countText(s) {
 }
 const sizeText = (b) => (b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
 
-// A subject is unlocked once it has a file, a playlist or a suggestion.
+// A subject is unlocked once it has a file, a playlist or a suggestion, unless its semester is in `locked` in subjects.js.
 // A semester or branch is unlocked once any of its subjects is.
-const hasMaterial = (s) => s.count > 0 || (s.youtube || []).length > 0 || (s.suggestions || []).length > 0;
-const lockIcon = () => el("i", { className: "lock", role: "img", "aria-label": "Locked, no material yet", title: "No material yet" });
+const isOpen = (s) => !s.closed && (s.count > 0 || (s.youtube || []).length > 0 || (s.suggestions || []).length > 0);
+const lockIcon = () => el("i", { className: "lock", role: "img", "aria-label": "Locked", title: "Gathering resources" });
 
-// Locked subjects aren't links, since there is nothing to open.
+// Locked subjects aren't links.
 function subjectRow(s, showWhere) {
-  const open = hasMaterial(s);
+  const open = isOpen(s);
   return el("li", {}, el(open ? "a" : "div", open ? { className: "subject", href: linkTo(s) } : { className: "subject locked" },
     el("span", {}, s.name),
-    el("small", {}, showWhere ? whereIs(s) : countText(s), ...(open ? [] : [lockIcon()]))));
+    el("small", {}, showWhere ? whereIs(s) : s.closed ? "" : countText(s), ...(open ? [] : [lockIcon()]))));
 }
 
 const fileUrl = (p) => p.split("/").map(encodeURIComponent).join("/");
@@ -78,7 +78,7 @@ function home() {
 
 function branchTile(b) {
   const list = subjects.filter((s) => s.branch === b);
-  const n = list.length, open = list.some(hasMaterial);
+  const n = list.length, open = list.some(isOpen);
   return el("li", {}, el("a", { className: open ? "branch ready" : "branch", href: b.href },
     el("strong", {}, b.code, ...(open ? [] : [lockIcon()])), el("span", {}, b.name),
     el("small", {}, n === 0 ? "Coming soon" : n === 1 ? "1 subject" : `${n} subjects`)));
@@ -94,10 +94,11 @@ function branchPage(b) {
       el("h1", {}, b.name + " ", el("span", {}, b.code))]),
     el("div", { className: "semesters" }, ...b.semesters.map((n) => {
       const list = subjects.filter((s) => s.branch === b && s.sem === n);
-      const open = list.some(hasMaterial);
+      const open = list.some(isOpen);
       return el("section", { className: `sem s${(n - 1) % 4 + 1}${open ? "" : " bare"}` },
         el("h2", {}, `Semester ${n}`, ...(open ? [] : [lockIcon()])),
-        list.length ? el("ul", {}, ...list.map((s) => subjectRow(s))) : el("p", { className: "soon" }, "Subjects coming soon."));
+        ...(open ? [] : [el("p", { className: "soon" }, "We're gathering resources for this semester. Check back soon.")]),
+        ...(list.length ? [el("ul", {}, ...list.map((s) => subjectRow(s)))] : []));
     })));
 }
 
@@ -241,7 +242,7 @@ function results(query) {
   const found = only ? [] : branches.filter((b) => hit(`${b.code} ${b.name}`)).sort((a, b) => exact(b) - exact(a));
   const place = (s) => `${s.branch.code} ${s.branch.name} semester ${s.sem}`;
   const subs = subjects.filter((s) => hit(`${s.name} ${place(s)}`));
-  const files = subjects.flatMap((s) => s.groups.flatMap((g) => g.files
+  const files = subjects.filter((s) => !s.closed).flatMap((s) => s.groups.flatMap((g) => g.files
     .filter((f) => hit(`${f.name} ${g.group} ${f.sub || ""} ${f.folder || ""} ${s.name} ${place(s)}`))
     .map((f) => fileRow(f, `${s.name}, ${whereIs(s)}${f.sub ? `, ${f.sub}` : ""}${f.folder ? ` ${f.folder}` : ""}`))));
   main.replaceChildren(el("h1", { className: "results" }, "Results for ", el("span", {}, `“${query}”`)));
@@ -255,7 +256,7 @@ function results(query) {
 function findRead(hash) {
   let path;
   try { path = "materials/" + decodeURIComponent(hash.slice("#/read/".length)); } catch { return; }
-  for (const subject of subjects)
+  for (const subject of subjects.filter((s) => !s.closed))
     for (const g of subject.groups) {
       const file = g.files.find((f) => f.path === path && canRead(f));
       if (file) return { file, subject };
@@ -272,7 +273,7 @@ function render() {
   if (reading) return readerPage(reading);
   if (/^#\/drop(\/|$)/.test(location.hash))
     return dropPage(subjects.find((s) => linkTo(s).replace("#/", "#/drop/") === location.hash)?.key);
-  const subject = subjects.find((s) => linkTo(s) === location.hash);
+  const subject = subjects.find((s) => linkTo(s) === location.hash && !s.closed);
   const branch = branches.find((b) => b.href === location.hash.toLowerCase());
   subject ? subjectPage(subject) : branch ? branchPage(branch) : home();
 }

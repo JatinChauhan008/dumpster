@@ -71,6 +71,7 @@ h1 + .lead { margin-top: 20px; }
 [data-theme="dark"] .sem li + li { border-color: #2c3440; }
 .sem li + li { border-color: #dfe2e6; }
 .soon, .none, .empty { color: var(--muted); }
+.soon + ul { margin-top: 8px; }
 .subject { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0; text-decoration: none; }
 .subject span { overflow-wrap: anywhere; }
 .subject small { white-space: nowrap; }

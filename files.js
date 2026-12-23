@@ -128,6 +128,137 @@ const FILES = {
    "files": []
   }
  ],
+ "se/sem-2/programming-fundamentals": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  },
+  {
+   "group": "Lab files",
+   "files": [
+    {
+     "name": "Programming Fundamentals Lab File.pdf",
+     "path": "materials/se/sem-2/programming-fundamentals/Lab files/Programming Fundamentals Lab File.pdf",
+     "size": 1487112
+    }
+   ]
+  }
+ ],
+ "se/sem-2/fundamentals-of-software-engineering": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  },
+  {
+   "group": "Lab files",
+   "files": [
+    {
+     "name": "Fundamentals of Software Engineering Lab File.pdf",
+     "path": "materials/se/sem-2/fundamentals-of-software-engineering/Lab files/Fundamentals of Software Engineering Lab File.pdf",
+     "size": 11558793
+    }
+   ]
+  }
+ ],
+ "se/sem-2/computer-workshop": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  },
+  {
+   "group": "Lab files",
+   "files": [
+    {
+     "name": "Computer Workshop Lab File 1.pdf",
+     "path": "materials/se/sem-2/computer-workshop/Lab files/Computer Workshop Lab File 1.pdf",
+     "size": 6282433
+    },
+    {
+     "name": "Computer Workshop Lab File 2.pdf",
+     "path": "materials/se/sem-2/computer-workshop/Lab files/Computer Workshop Lab File 2.pdf",
+     "size": 11002830
+    }
+   ]
+  }
+ ],
  "se/sem-3/digital-system-design": [
   {
    "group": "Syllabus",
