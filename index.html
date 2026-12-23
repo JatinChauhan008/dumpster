@@ -6,19 +6,32 @@
 <meta name="description" content="Free study material for students of every engineering branch. No login, no ads.">
 <title>Branch Resources</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<script>
+  // Set the theme before the page draws, so it doesn't flash.
+  (() => {
+    let t; try { t = localStorage.getItem("theme"); } catch {}
+    document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  })();
+</script>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
+<div class="page">
 <header>
   <a class="brand" id="brand" href="#/"></a>
-  <a class="drop-link" href="#/drop">Drop material</a>
   <input id="search" type="search" placeholder="Search subjects and files" aria-label="Search subjects and files" autocomplete="off">
+  <button id="theme" type="button" aria-label="Switch between light and dark">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+  </button>
+  <a class="pill solid" href="#/drop">Drop material</a>
 </header>
 <main id="main" tabindex="-1"></main>
 <footer>Made by students, for students. Not an official university website.</footer>
+</div>
 <noscript>This site needs JavaScript to list the files.</noscript>
 <script src="subjects.js"></script>
 <script src="files.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

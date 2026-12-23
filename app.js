@@ -35,20 +35,21 @@ function fileRow(f, where) {
     el("div", {},
       el("a", { href: url, target: "_blank", rel: "noopener" }, dot > 0 ? f.name.slice(0, dot) : f.name),
       el("small", {}, type + sizeText(f.size) + (where ? ` · ${where}` : ""))),
-    el("a", { className: "download", href: url, download: f.name, ariaLabel: `Download ${f.name}` }, "Download"));
+    el("a", { className: "download pill", href: url, download: f.name, ariaLabel: `Download ${f.name}` }, "Download"));
 }
 
 function home() {
   document.title = SITE.title;
   main.replaceChildren(
-    el("h1", {}, "Pick your branch"),
-    el("p", { className: "lead" }, SITE.tagline),
+    el("div", { className: "intro" },
+      el("h1", {}, "Study material ", el("span", {}, "for every branch")),
+      el("p", { className: "lead" }, SITE.tagline)),
     el("ul", { className: "branches" }, ...branches.map(branchTile)));
 }
 
 function branchTile(b) {
   const n = subjects.filter((s) => s.branch === b).length;
-  return el("li", {}, el("a", { className: "branch", href: b.href },
+  return el("li", {}, el("a", { className: n ? "branch ready" : "branch", href: b.href },
     el("strong", {}, b.code), el("span", {}, b.name),
     el("small", {}, n === 0 ? "Coming soon" : n === 1 ? "1 subject" : `${n} subjects`)));
 }
@@ -57,21 +58,22 @@ function branchPage(b) {
   document.title = `${b.name} | ${SITE.title}`;
   main.replaceChildren(
     el("a", { className: "back", href: "#/" }, "← All branches"),
-    el("h1", { className: "branch-title" }, b.name),
+    el("h1", {}, b.name + " ", el("span", {}, b.code)),
     el("div", { className: "semesters" }, ...b.semesters.map((n) => {
       const list = subjects.filter((s) => s.branch === b && s.sem === n);
-      return el("section", { className: `sem s${(n - 1) % 4 + 1}` },
+      return el("section", { className: `sem s${(n - 1) % 4 + 1}${list.length ? "" : " bare"}` },
         el("h2", {}, `Semester ${n}`),
         list.length ? el("ul", {}, ...list.map((s) => subjectRow(s))) : el("p", { className: "soon" }, "Subjects coming soon."));
     })));
 }
 
 function subjectPage(s) {
+  const jump = el("nav", { className: "jump", ariaLabel: "Sections" });
   document.title = `${s.name} | ${SITE.title}`;
   main.replaceChildren(
     el("a", { className: "back", href: s.branch.href }, `← ${s.branch.name}`),
-    el("div", { className: `subject-head s${(s.sem - 1) % 4 + 1}` },
-      el("p", {}, `${s.branch.code}, semester ${s.sem}`), el("h1", {}, s.name)),
+    el("h1", {}, s.name + " ", el("span", {}, `${s.branch.code}, semester ${s.sem}`)),
+    jump,
     ...s.groups.map((g) => (g.subs ? splitSection(g) : section(g.group, g.files.map((f) => fileRow(f))))),
     section("YouTube playlists", (s.youtube || []).filter((y) => /^https:\/\//.test(y.url || "")).map((y) =>
       el("li", { className: "file" }, el("div", {},
@@ -80,6 +82,12 @@ function subjectPage(s) {
       el("li", { className: "tip" }, el("p", {}, t.text), ...(t.by ? [el("small", {}, t.by)] : [])))),
     el("p", { className: "empty" }, "Have something to add? ",
       el("a", { href: linkTo(s).replace("#/", "#/drop/") }, "Drop material for this subject")));
+  // Buttons, not links: the address after # already says which page this is.
+  for (const g of main.querySelectorAll(".group")) {
+    const n = g.querySelectorAll("li").length;
+    if (n) jump.append(el("button", { type: "button", className: "pill", onclick: () => g.scrollIntoView() },
+      g.querySelector("h2").textContent, el("small", {}, String(n))));
+  }
 }
 
 // PYQs: Endsems and Midsems, each split by year if it has year folders.
@@ -87,14 +95,14 @@ function subjectPage(s) {
 function splitSection(g) {
   const rows = (sub, folder) => g.files.filter((f) => f.sub === sub && f.folder === folder).map((f) => fileRow(f));
   const loose = rows(undefined);
-  return el("section", { className: "group" }, el("h2", {}, g.group),
+  return el("section", { className: "group" }, el("h2", {}, g.group), el("div", {},
     ...g.subs.flatMap(({ name, folders }) => {
       const direct = rows(name);
       return [el("h3", {}, name),
         ...(direct.length || !folders.length ? [listOrNone(direct)] : []),
         ...folders.flatMap((y) => [el("h4", {}, y), listOrNone(rows(name, y))])];
     }),
-    ...(loose.length ? [el("h3", {}, "Other"), listOrNone(loose)] : []));
+    ...(loose.length ? [el("h3", {}, "Other"), listOrNone(loose)] : [])));
 }
 
 function listOrNone(rows) {
@@ -193,7 +201,7 @@ function results(query) {
   const files = subjects.flatMap((s) => s.groups.flatMap((g) => g.files
     .filter((f) => hit(`${f.name} ${g.group} ${f.sub || ""} ${f.folder || ""} ${s.name} ${place(s)}`))
     .map((f) => fileRow(f, `${s.name}, ${s.branch.code} semester ${s.sem}${f.sub ? `, ${f.sub}` : ""}${f.folder ? ` ${f.folder}` : ""}`))));
-  main.replaceChildren(el("h1", {}, `Results for “${query}”`));
+  main.replaceChildren(el("h1", { className: "results" }, "Results for ", el("span", {}, `“${query}”`)));
   if (found.length) main.append(el("section", { className: "group" }, el("h2", {}, "Branches"), el("div", {}, el("ul", { className: "branches" }, ...found.map(branchTile)))));
   if (subs.length) main.append(el("section", { className: "group" }, el("h2", {}, "Subjects"), el("ul", {}, ...subs.map((s) => subjectRow(s, true)))));
   if (files.length) main.append(el("section", { className: "group" }, el("h2", {}, "Files"), el("ul", {}, ...files)));
@@ -212,6 +220,11 @@ function render() {
   subject ? subjectPage(subject) : branch ? branchPage(branch) : home();
 }
 
+document.getElementById("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+});
 search.addEventListener("input", render);
 window.addEventListener("hashchange", () => { search.value = ""; render(); scrollTo(0, 0); main.focus({ preventScroll: true }); });
 // Clicking a link to the page you're already on fires no hashchange, so clear the search here.
