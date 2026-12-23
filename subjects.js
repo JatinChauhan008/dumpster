@@ -1,5 +1,5 @@
 // Edit this file to add subjects. Then run:  node build.js
-// Each branch has semesters 1 to 4. Add a subject inside the [ ] of its semester, like this:
+// Each branch has semesters 1 to 8. Add a subject inside the [ ] of its semester, like this:
 //   { name: "Machine Learning", folder: "machine-learning", youtube: [], suggestions: [] },
 //
 //   name        = what students see (change it whenever you like)
@@ -43,12 +43,35 @@ const SITE = {
         { name: "Computer Networks", folder: "computer-networks", youtube: [], suggestions: [] },
         { name: "Database Management Systems", folder: "database-management-systems", youtube: [], suggestions: [] },
       ],
+      5: [
+        { name: "Compiler Design", folder: "compiler-design", youtube: [], suggestions: [] },
+        { name: "Machine Learning", folder: "machine-learning", youtube: [], suggestions: [] },
+        { name: "Parallel Computer Architecture", folder: "parallel-computer-architecture", youtube: [], suggestions: [] },
+        { name: "Engineering Economics", folder: "engineering-economics", youtube: [], suggestions: [] },
+      ],
+      6: [
+        { name: "Information and Network Security", folder: "information-and-network-security", youtube: [], suggestions: [] },
+        { name: "Data Warehousing and Data Mining", folder: "data-warehousing-and-data-mining", youtube: [], suggestions: [] },
+        { name: "Fundamentals of Management", folder: "fundamentals-of-management", youtube: [], suggestions: [] },
+      ],
+      7: [
+        { name: "B.Tech Project-I", folder: "b-tech-project-i", youtube: [], suggestions: [] },
+        { name: "Internship", folder: "internship", youtube: [], suggestions: [] },
+        { name: "Indian Knowledge System", folder: "indian-knowledge-system", youtube: [], suggestions: [] },
+      ],
+      8: [
+        { name: "B.Tech Project-II", folder: "b-tech-project-ii", youtube: [], suggestions: [] },
+      ],
     }},
     { code: "IT", name: "Information Technology", semesters: {
       1: [],
       2: [],
       3: [],
       4: [],
+      5: [],
+      6: [],
+      7: [],
+      8: [],
     }},
     { code: "SE", name: "Software Engineering", semesters: {
       1: [],
@@ -71,6 +94,10 @@ const SITE = {
           youtube: [],
           suggestions: [] },
       ],
+      5: [],
+      6: [],
+      7: [],
+      8: [],
     }},
     { code: "MCE", name: "Mathematics and Computing", semesters: {
       1: [
@@ -101,12 +128,35 @@ const SITE = {
         { name: "Linear Algebra", folder: "linear-algebra", youtube: [], suggestions: [] },
         { name: "Differential Equations", folder: "differential-equations", youtube: [], suggestions: [] },
       ],
+      5: [
+        { name: "Theory of Computation", folder: "theory-of-computation", youtube: [], suggestions: [] },
+        { name: "Stochastic Processes", folder: "stochastic-processes", youtube: [], suggestions: [] },
+        { name: "Computer Networks", folder: "computer-networks", youtube: [], suggestions: [] },
+        { name: "Fundamentals of Management", folder: "fundamentals-of-management", youtube: [], suggestions: [] },
+      ],
+      6: [
+        { name: "Mathematical Modelling and Simulation", folder: "mathematical-modelling-and-simulation", youtube: [], suggestions: [] },
+        { name: "Financial Engineering", folder: "financial-engineering", youtube: [], suggestions: [] },
+        { name: "Engineering Economics", folder: "engineering-economics", youtube: [], suggestions: [] },
+      ],
+      7: [
+        { name: "B.Tech Project-I", folder: "b-tech-project-i", youtube: [], suggestions: [] },
+        { name: "Internship", folder: "internship", youtube: [], suggestions: [] },
+        { name: "Indian Knowledge System", folder: "indian-knowledge-system", youtube: [], suggestions: [] },
+      ],
+      8: [
+        { name: "B.Tech Project-II", folder: "b-tech-project-ii", youtube: [], suggestions: [] },
+      ],
     }},
     { code: "ECE", name: "Electronics and Communication Engineering", semesters: {
       1: [],
       2: [],
       3: [],
       4: [],
+      5: [],
+      6: [],
+      7: [],
+      8: [],
     }},
     { code: "EE", name: "Electrical Engineering", semesters: {
       1: [
@@ -137,24 +187,55 @@ const SITE = {
         { name: "Asynchronous and Synchronous Machines", folder: "asynchronous-and-synchronous-machines", youtube: [], suggestions: [] },
         { name: "Linear Integrated Circuit", folder: "linear-integrated-circuit", youtube: [], suggestions: [] },
       ],
+      5: [
+        { name: "Power Electronics", folder: "power-electronics", youtube: [], suggestions: [] },
+        { name: "Power System Analysis", folder: "power-system-analysis", youtube: [], suggestions: [] },
+        { name: "Microprocessor and Microcontroller Applications", folder: "microprocessor-and-microcontroller-applications", youtube: [], suggestions: [] },
+        { name: "Engineering Economics", folder: "engineering-economics", youtube: [], suggestions: [] },
+      ],
+      6: [
+        { name: "Electric Drives", folder: "electric-drives", youtube: [], suggestions: [] },
+        { name: "Power System Control, Stability and Protection", folder: "power-system-control-stability-and-protection", youtube: [], suggestions: [] },
+        { name: "Fundamentals of Management", folder: "fundamentals-of-management", youtube: [], suggestions: [] },
+      ],
+      7: [
+        { name: "B.Tech Project-I", folder: "b-tech-project-i", youtube: [], suggestions: [] },
+        { name: "Internship", folder: "internship", youtube: [], suggestions: [] },
+        { name: "Indian Knowledge System", folder: "indian-knowledge-system", youtube: [], suggestions: [] },
+      ],
+      8: [
+        { name: "B.Tech Project-II", folder: "b-tech-project-ii", youtube: [], suggestions: [] },
+      ],
     }},
     { code: "ME", name: "Mechanical Engineering", semesters: {
       1: [],
       2: [],
       3: [],
       4: [],
+      5: [],
+      6: [],
+      7: [],
+      8: [],
     }},
     { code: "MAE", name: "Mechanical and Automation Engineering", semesters: {
       1: [],
       2: [],
       3: [],
       4: [],
+      5: [],
+      6: [],
+      7: [],
+      8: [],
     }},
     { code: "MAM", name: "Mechanical Engineering (Automotive)", semesters: {
       1: [],
       2: [],
       3: [],
       4: [],
+      5: [],
+      6: [],
+      7: [],
+      8: [],
     }},
     { code: "CE", name: "Civil Engineering", semesters: {
       1: [
@@ -185,12 +266,35 @@ const SITE = {
         { name: "Environmental Engineering-I", folder: "environmental-engineering-i", youtube: [], suggestions: [] },
         { name: "Hydraulic and Hydraulics Machines", folder: "hydraulic-and-hydraulics-machines", youtube: [], suggestions: [] },
       ],
+      5: [
+        { name: "Geotechnical Engineering", folder: "geotechnical-engineering", youtube: [], suggestions: [] },
+        { name: "Environmental Engineering-II", folder: "environmental-engineering-ii", youtube: [], suggestions: [] },
+        { name: "Transportation Engineering", folder: "transportation-engineering", youtube: [], suggestions: [] },
+        { name: "Fundamentals of Management", folder: "fundamentals-of-management", youtube: [], suggestions: [] },
+      ],
+      6: [
+        { name: "Design of Steel Structures", folder: "design-of-steel-structures", youtube: [], suggestions: [] },
+        { name: "Water Resource Engineering", folder: "water-resource-engineering", youtube: [], suggestions: [] },
+        { name: "Engineering Economics", folder: "engineering-economics", youtube: [], suggestions: [] },
+      ],
+      7: [
+        { name: "B.Tech Project-I", folder: "b-tech-project-i", youtube: [], suggestions: [] },
+        { name: "Internship", folder: "internship", youtube: [], suggestions: [] },
+        { name: "Indian Knowledge System", folder: "indian-knowledge-system", youtube: [], suggestions: [] },
+      ],
+      8: [
+        { name: "B.Tech Project-II", folder: "b-tech-project-ii", youtube: [], suggestions: [] },
+      ],
     }},
     { code: "ENE", name: "Environmental Engineering", semesters: {
       1: [],
       2: [],
       3: [],
       4: [],
+      5: [],
+      6: [],
+      7: [],
+      8: [],
     }},
     { code: "CHE", name: "Chemical Engineering", semesters: {
       1: [
@@ -220,6 +324,25 @@ const SITE = {
         { name: "Mechanical Operations", folder: "mechanical-operations", youtube: [], suggestions: [] },
         { name: "Heat Transfer", folder: "heat-transfer", youtube: [], suggestions: [] },
         { name: "Fluid Mechanics", folder: "fluid-mechanics", youtube: [], suggestions: [] },
+      ],
+      5: [
+        { name: "Polymeric Materials", folder: "polymeric-materials", youtube: [], suggestions: [] },
+        { name: "Mass Transfer-I", folder: "mass-transfer-i", youtube: [], suggestions: [] },
+        { name: "Chemical Process Technology", folder: "chemical-process-technology", youtube: [], suggestions: [] },
+        { name: "Fundamentals of Management", folder: "fundamentals-of-management", youtube: [], suggestions: [] },
+      ],
+      6: [
+        { name: "Chemical Reaction Engineering-II", folder: "chemical-reaction-engineering-ii", youtube: [], suggestions: [] },
+        { name: "Mass Transfer-II", folder: "mass-transfer-ii", youtube: [], suggestions: [] },
+        { name: "Engineering Economics", folder: "engineering-economics", youtube: [], suggestions: [] },
+      ],
+      7: [
+        { name: "B.Tech Project-I", folder: "b-tech-project-i", youtube: [], suggestions: [] },
+        { name: "Internship", folder: "internship", youtube: [], suggestions: [] },
+        { name: "Indian Knowledge System", folder: "indian-knowledge-system", youtube: [], suggestions: [] },
+      ],
+      8: [
+        { name: "B.Tech Project-II", folder: "b-tech-project-ii", youtube: [], suggestions: [] },
       ],
     }},
     { code: "BT", name: "Biotechnology", semesters: {
@@ -251,12 +374,35 @@ const SITE = {
         { name: "Advances in Computational Biology", folder: "advances-in-computational-biology", youtube: [], suggestions: [] },
         { name: "Biochemistry", folder: "biochemistry", youtube: [], suggestions: [] },
       ],
+      5: [
+        { name: "Immunology and Immuno-Technology", folder: "immunology-and-immuno-technology", youtube: [], suggestions: [] },
+        { name: "Genetic Engineering", folder: "genetic-engineering", youtube: [], suggestions: [] },
+        { name: "Environmental Biotechnology", folder: "environmental-biotechnology", youtube: [], suggestions: [] },
+        { name: "Engineering Economics", folder: "engineering-economics", youtube: [], suggestions: [] },
+      ],
+      6: [
+        { name: "Plant Biotechnology", folder: "plant-biotechnology", youtube: [], suggestions: [] },
+        { name: "Animal Biotechnology", folder: "animal-biotechnology", youtube: [], suggestions: [] },
+        { name: "Fundamentals of Management", folder: "fundamentals-of-management", youtube: [], suggestions: [] },
+      ],
+      7: [
+        { name: "B.Tech Project-I", folder: "b-tech-project-i", youtube: [], suggestions: [] },
+        { name: "Internship", folder: "internship", youtube: [], suggestions: [] },
+        { name: "Indian Knowledge System", folder: "indian-knowledge-system", youtube: [], suggestions: [] },
+      ],
+      8: [
+        { name: "B.Tech Project-II", folder: "b-tech-project-ii", youtube: [], suggestions: [] },
+      ],
     }},
     { code: "PIE", name: "Production and Industrial Engineering", semesters: {
       1: [],
       2: [],
       3: [],
       4: [],
+      5: [],
+      6: [],
+      7: [],
+      8: [],
     }},
     { code: "EP", name: "Engineering Physics", semesters: {
       1: [
@@ -287,12 +433,35 @@ const SITE = {
         { name: "AI for Material Science", folder: "ai-for-material-science", youtube: [], suggestions: [] },
         { name: "Condensed Matter Physics", folder: "condensed-matter-physics", youtube: [], suggestions: [] },
       ],
+      5: [
+        { name: "Advanced Semiconductor and Microwave Devices", folder: "advanced-semiconductor-and-microwave-devices", youtube: [], suggestions: [] },
+        { name: "Atomic and Molecular Physics", folder: "atomic-and-molecular-physics", youtube: [], suggestions: [] },
+        { name: "Fundamentals of Quantum Computation", folder: "fundamentals-of-quantum-computation", youtube: [], suggestions: [] },
+        { name: "Fundamentals of Management", folder: "fundamentals-of-management", youtube: [], suggestions: [] },
+      ],
+      6: [
+        { name: "Fiber Optics and Optical Communication", folder: "fiber-optics-and-optical-communication", youtube: [], suggestions: [] },
+        { name: "Energy Storage and Conversion Technologies", folder: "energy-storage-and-conversion-technologies", youtube: [], suggestions: [] },
+        { name: "Engineering Economics", folder: "engineering-economics", youtube: [], suggestions: [] },
+      ],
+      7: [
+        { name: "B.Tech Project-I", folder: "b-tech-project-i", youtube: [], suggestions: [] },
+        { name: "Internship", folder: "internship", youtube: [], suggestions: [] },
+        { name: "Indian Knowledge System", folder: "indian-knowledge-system", youtube: [], suggestions: [] },
+      ],
+      8: [
+        { name: "B.Tech Project-II", folder: "b-tech-project-ii", youtube: [], suggestions: [] },
+      ],
     }},
     { code: "EVDT", name: "Electronics Engineering (VLSI Design and Technology)", semesters: {
       1: [],
       2: [],
       3: [],
       4: [],
+      5: [],
+      6: [],
+      7: [],
+      8: [],
     }},
     { code: "CSDA", name: "Computer Science and Engineering (Data Science and Analytics)", semesters: {
       1: [
@@ -323,6 +492,10 @@ const SITE = {
         { name: "Artificial Neural Network and Deep Learning", folder: "artificial-neural-network-and-deep-learning", youtube: [], suggestions: [] },
         { name: "Data Visualization and Handling", folder: "data-visualization-and-handling", youtube: [], suggestions: [] },
       ],
+      5: [],
+      6: [],
+      7: [],
+      8: [],
     }},
   ],
 };
