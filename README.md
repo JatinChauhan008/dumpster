@@ -47,3 +47,7 @@ The site is served by GitHub Pages from the `main` branch. After `node build.js`
     git push
 
 The live site updates a minute or two later. Files must be under 100 MB each.
+
+## Visitor counts
+
+See them at https://dumpster.goatcounter.com. Each page, download and playlist click is counted separately. Your local copy isn't counted. To leave out your own visits, open the live site once with `#toggle-goatcounter` at the end of the address, in each browser you use.

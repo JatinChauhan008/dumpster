@@ -294,13 +294,31 @@ function render() {
   subject ? subjectPage(subject, playlistsLink(subject) === location.hash) : branch ? branchPage(branch) : home();
 }
 
+// Visitor counts (GoatCounter, loaded at the end of index.html). Searches are never sent.
+// Its script counts the first page itself, using the path below. Visits on localhost aren't counted.
+function pagePath() {
+  const hash = location.hash;
+  if (hash.startsWith("#/drop")) return "/drop";
+  const known = hash.startsWith("#/read/") ? findRead(hash)
+    : subjects.some((s) => !s.closed && (linkTo(s) === hash || playlistsLink(s) === hash)) || (!only && branches.some((b) => b.href === hash));
+  return known ? decodeURIComponent(hash.slice(1)) : "/";
+}
+window.goatcounter = { path: pagePath, no_events: true };
+const count = (what) => window.goatcounter.count?.(what); // does nothing if the script is blocked
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[download], a.video");
+  if (!a) return;
+  const name = a.download || a.querySelector("strong").textContent;
+  count({ event: true, path: `${a.download ? "download" : "youtube"}: ${name}`, title: document.title, referrer: "" });
+});
+
 document.getElementById("theme").addEventListener("click", () => {
   const root = document.documentElement;
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   try { localStorage.setItem("theme", root.dataset.theme); } catch {}
 });
 search.addEventListener("input", render);
-window.addEventListener("hashchange", () => { search.value = ""; render(); scrollTo(0, 0); main.focus({ preventScroll: true }); });
+window.addEventListener("hashchange", () => { search.value = ""; render(); scrollTo(0, 0); main.focus({ preventScroll: true }); count({ path: pagePath(), referrer: "" }); });
 // Clicking a link to the page you're already on fires no hashchange, so clear the search here.
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#/"]');
