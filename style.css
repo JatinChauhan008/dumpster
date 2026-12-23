@@ -102,6 +102,7 @@ a.subject:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .file > div a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tip { padding: 12px 0; }
 .tip p { white-space: pre-line; overflow-wrap: anywhere; }
+.unit .tip { margin-top: 8px; padding: 12px 18px; border: 0; border-radius: 14px; background: var(--panel); color: var(--body); }
 .empty { margin-top: 24px; }
 .results { margin-bottom: 40px; }
 

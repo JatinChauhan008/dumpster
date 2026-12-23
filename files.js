@@ -128,6 +128,38 @@ const FILES = {
    "files": []
   }
  ],
+ "se/sem-3/digital-system-design": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
  "se/sem-4/object-oriented-software-engineering": [
   {
    "group": "Syllabus",

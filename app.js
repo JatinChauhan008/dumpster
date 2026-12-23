@@ -26,7 +26,14 @@ const only = branches.length === 1 ? branches[0] : null;
 
 const whereIs = (s) => (only ? `Semester ${s.sem}` : `${s.branch.code}, semester ${s.sem}`);
 const linkTo = (s) => "#/" + s.key.split("/").map(encodeURIComponent).join("/");
-const countText = (n, playlists = 0) => (n === 1 ? "1 file" : n ? `${n} files` : playlists === 1 ? "1 playlist" : playlists ? `${playlists} playlists` : "No files yet");
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+// Files if there are any, otherwise playlists and videos. The same link in several units counts once.
+function countText(s) {
+  if (s.count) return plural(s.count, "file");
+  const links = [...new Set((s.youtube || []).map((y) => y.url))];
+  const lists = links.filter((u) => /[?&]list=/.test(u)).length, videos = links.length - lists;
+  return [...(lists ? [plural(lists, "playlist")] : []), ...(videos ? [plural(videos, "video")] : [])].join(", ") || "No files yet";
+}
 const sizeText = (b) => (b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
 
 // A subject is unlocked once it has a file, a playlist or a suggestion.
@@ -39,7 +46,7 @@ function subjectRow(s, showWhere) {
   const open = hasMaterial(s);
   return el("li", {}, el(open ? "a" : "div", open ? { className: "subject", href: linkTo(s) } : { className: "subject locked" },
     el("span", {}, s.name),
-    el("small", {}, showWhere ? whereIs(s) : countText(s.count, (s.youtube || []).length), ...(open ? [] : [lockIcon()]))));
+    el("small", {}, showWhere ? whereIs(s) : countText(s), ...(open ? [] : [lockIcon()]))));
 }
 
 const fileUrl = (p) => p.split("/").map(encodeURIComponent).join("/");
@@ -94,26 +101,35 @@ function branchPage(b) {
     })));
 }
 
+const playlistRow = (y) => el("li", { className: "file" }, el("div", {},
+  el("a", { href: y.url, target: "_blank", rel: "noopener" }, y.title || y.url),
+  ...(y.note ? [el("small", {}, y.note)] : [])));
+const tipRow = (t) => el("li", { className: "tip" }, el("p", {}, t.text), ...(t.by ? [el("small", {}, t.by)] : []));
+
 function subjectPage(s) {
+  const playlists = (s.youtube || []).filter((y) => /^https:\/\//.test(y.url || ""));
+  const tips = s.suggestions || [];
+  const units = [...new Set([...playlists, ...tips].map((x) => x.unit).filter(Boolean))].sort((a, b) => a - b);
+  const general = playlists.filter((y) => !y.unit);
   const jump = el("nav", { className: "jump", ariaLabel: "Sections" });
   document.title = `${s.name} | ${SITE.title}`;
   main.replaceChildren(
     el("a", { className: "back", href: only ? "#/" : s.branch.href }, only ? "← All subjects" : `← ${s.branch.name}`),
     el("h1", {}, s.name + " ", el("span", {}, whereIs(s))),
     jump,
+    ...units.map((u) => el("section", { className: "group unit" }, el("h2", {}, `Unit ${u}`), el("ul", {},
+      ...playlists.filter((y) => y.unit === u).map(playlistRow),
+      ...tips.filter((t) => t.unit === u).map(tipRow)))),
     ...s.groups.map((g) => (g.subs ? splitSection(g) : section(g.group, g.files.map((f) => fileRow(f))))),
-    section("YouTube playlists", (s.youtube || []).filter((y) => /^https:\/\//.test(y.url || "")).map((y) =>
-      el("li", { className: "file" }, el("div", {},
-        el("a", { href: y.url, target: "_blank", rel: "noopener" }, y.title || y.url))))),
-    section("Suggestions from seniors", (s.suggestions || []).map((t) =>
-      el("li", { className: "tip" }, el("p", {}, t.text), ...(t.by ? [el("small", {}, t.by)] : [])))),
+    ...(general.length || !units.length ? [section("YouTube", general.map(playlistRow))] : []),
+    section("Suggestions from seniors", tips.filter((t) => !t.unit).map(tipRow)),
     el("p", { className: "empty" }, "Have something to add? ",
       el("a", { href: linkTo(s).replace("#/", "#/drop/") }, "Drop material for this subject")));
   // Buttons, not links: the address after # already says which page this is.
   for (const g of main.querySelectorAll(".group")) {
-    const n = g.querySelectorAll("li").length;
-    if (n) jump.append(el("button", { type: "button", className: "pill", onclick: () => g.scrollIntoView() },
-      g.querySelector("h2").textContent, el("small", {}, String(n))));
+    const n = g.querySelectorAll(g.classList.contains("unit") ? ".file" : "li").length;
+    if (n || g.classList.contains("unit")) jump.append(el("button", { type: "button", className: "pill", onclick: () => g.scrollIntoView() },
+      g.querySelector("h2").textContent, ...(n ? [el("small", {}, String(n))] : [])));
   }
 }
 
