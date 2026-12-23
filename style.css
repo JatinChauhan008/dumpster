@@ -74,3 +74,4 @@ footer { padding-block: 20px; border-top: 1px solid var(--line); color: var(--mu
 .soon { margin: 0; padding: 13px 18px; color: var(--muted); }
 
 .group h3 { margin: 16px 0 8px; font-size: 1rem; }
+.group h4 { margin: 12px 0 6px; font-size: .95rem; color: var(--muted); }

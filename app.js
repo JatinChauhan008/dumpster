@@ -82,12 +82,18 @@ function subjectPage(s) {
       el("a", { href: linkTo(s).replace("#/", "#/drop/") }, "Drop material for this subject")));
 }
 
-// PYQs: one list per folder, plus any files sitting directly in pyqs/.
+// PYQs: Endsems and Midsems, each split by year if it has year folders.
+// Files outside those folders still show.
 function splitSection(g) {
-  const rows = (sub) => g.files.filter((f) => f.sub === sub).map((f) => fileRow(f));
+  const rows = (sub, folder) => g.files.filter((f) => f.sub === sub && f.folder === folder).map((f) => fileRow(f));
   const loose = rows(undefined);
   return el("section", { className: "group" }, el("h2", {}, g.group),
-    ...g.subs.flatMap((sub) => [el("h3", {}, sub), listOrNone(rows(sub))]),
+    ...g.subs.flatMap(({ name, folders }) => {
+      const direct = rows(name);
+      return [el("h3", {}, name),
+        ...(direct.length || !folders.length ? [listOrNone(direct)] : []),
+        ...folders.flatMap((y) => [el("h4", {}, y), listOrNone(rows(name, y))])];
+    }),
     ...(loose.length ? [el("h3", {}, "Other"), listOrNone(loose)] : []));
 }
 
@@ -185,8 +191,8 @@ function results(query) {
   const place = (s) => `${s.branch.code} ${s.branch.name} semester ${s.sem}`;
   const subs = subjects.filter((s) => hit(`${s.name} ${place(s)}`));
   const files = subjects.flatMap((s) => s.groups.flatMap((g) => g.files
-    .filter((f) => hit(`${f.name} ${g.group} ${f.sub || ""} ${s.name} ${place(s)}`))
-    .map((f) => fileRow(f, `${s.name}, ${s.branch.code} semester ${s.sem}${f.sub ? `, ${f.sub}` : ""}`))));
+    .filter((f) => hit(`${f.name} ${g.group} ${f.sub || ""} ${f.folder || ""} ${s.name} ${place(s)}`))
+    .map((f) => fileRow(f, `${s.name}, ${s.branch.code} semester ${s.sem}${f.sub ? `, ${f.sub}` : ""}${f.folder ? ` ${f.folder}` : ""}`))));
   main.replaceChildren(el("h1", {}, `Results for “${query}”`));
   if (found.length) main.append(el("section", { className: "group" }, el("h2", {}, "Branches"), el("div", {}, el("ul", { className: "branches" }, ...found.map(branchTile)))));
   if (subs.length) main.append(el("section", { className: "group" }, el("h2", {}, "Subjects"), el("ul", {}, ...subs.map((s) => subjectRow(s, true)))));

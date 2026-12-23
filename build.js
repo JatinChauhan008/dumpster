@@ -40,10 +40,11 @@ for (const branch of SITE.branches) {
       const parts = path.relative(dir, file).split(path.sep);
       const group = parts.length === 1 ? "Other" : CATEGORIES[parts[0].toLowerCase()] || parts[0];
       const sub = group === CATEGORIES.pyqs && parts.length > 2 ? PYQ_FOLDERS[parts[1].toLowerCase()] : undefined;
+      const folder = sub && parts.length > 3 ? parts[2] : undefined; // e.g. a year
       const size = fs.statSync(file).size;
       const rel = path.relative(ROOT, file).split(path.sep).join("/");
       if (size > 100 * 1024 * 1024) console.warn(`Warning: ${rel} is over 100 MB, which GitHub will reject.`);
-      (groups[group] ||= []).push({ name: path.basename(file), path: rel, size, ...(sub && { sub }) });
+      (groups[group] ||= []).push({ name: path.basename(file), path: rel, size, ...(sub && { sub }), ...(folder && { folder }) });
       total++;
     }
     const order = [...Object.values(CATEGORIES)];
@@ -52,7 +53,13 @@ for (const branch of SITE.branches) {
       .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
       .map((g) => ({
         group: g,
-        ...(g === CATEGORIES.pyqs && { subs: Object.values(PYQ_FOLDERS) }),
+        ...(g === CATEGORIES.pyqs && {
+          subs: Object.entries(PYQ_FOLDERS).map(([p, name]) => ({
+            name,
+            folders: list(path.join(dir, "pyqs", p)).filter((e) => e.isDirectory()).map((e) => e.name)
+              .sort((a, b) => b.localeCompare(a, undefined, { numeric: true })), // newest year first
+          })),
+        }),
         files: groups[g].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })),
       }));
   }

@@ -5,7 +5,7 @@ A static website for sharing study material. No login, ads, tracking or server.
 ## Add material
 
 1. Put files in the matching folder, for example `materials/se/sem-4/machine-learning/notes/`.
-   Each subject has `syllabus`, `notes`, `pyqs`, `assignments` and `books`. Past papers go in `pyqs/endsems` or `pyqs/midsems`. Any other folder you add becomes its own section.
+   Each subject has `syllabus`, `notes`, `pyqs`, `assignments` and `books`. Past papers go in `pyqs/endsems` or `pyqs/midsems`, and you can add year folders inside those, like `pyqs/endsems/2025`. Any other folder you add becomes its own section.
 2. Run `node build.js`.
 3. Open `index.html` to check, then publish (see below).
 

@@ -12,8 +12,14 @@ const FILES = {
   {
    "group": "PYQs",
    "subs": [
-    "Endsems",
-    "Midsems"
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
    ],
    "files": []
   },
@@ -38,8 +44,19 @@ const FILES = {
   {
    "group": "PYQs",
    "subs": [
-    "Endsems",
-    "Midsems"
+    {
+     "name": "Endsems",
+     "folders": [
+      "2026",
+      "2025",
+      "2024",
+      "2023"
+     ]
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
    ],
    "files": []
   },
@@ -64,8 +81,14 @@ const FILES = {
   {
    "group": "PYQs",
    "subs": [
-    "Endsems",
-    "Midsems"
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
    ],
    "files": []
   },
@@ -90,8 +113,14 @@ const FILES = {
   {
    "group": "PYQs",
    "subs": [
-    "Endsems",
-    "Midsems"
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
    ],
    "files": []
   },
@@ -116,8 +145,14 @@ const FILES = {
   {
    "group": "PYQs",
    "subs": [
-    "Endsems",
-    "Midsems"
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
    ],
    "files": []
   },
