@@ -26,7 +26,7 @@ const only = branches.length === 1 ? branches[0] : null;
 
 const whereIs = (s) => (only ? `Semester ${s.sem}` : `${s.branch.code}, semester ${s.sem}`);
 const linkTo = (s) => "#/" + s.key.split("/").map(encodeURIComponent).join("/");
-const countText = (n) => (n === 0 ? "No files yet" : n === 1 ? "1 file" : `${n} files`);
+const countText = (n, playlists = 0) => (n === 1 ? "1 file" : n ? `${n} files` : playlists === 1 ? "1 playlist" : playlists ? `${playlists} playlists` : "No files yet");
 const sizeText = (b) => (b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
 
 // A subject is unlocked once it has a file, a playlist or a suggestion.
@@ -39,7 +39,7 @@ function subjectRow(s, showWhere) {
   const open = hasMaterial(s);
   return el("li", {}, el(open ? "a" : "div", open ? { className: "subject", href: linkTo(s) } : { className: "subject locked" },
     el("span", {}, s.name),
-    el("small", {}, showWhere ? whereIs(s) : countText(s.count), ...(open ? [] : [lockIcon()]))));
+    el("small", {}, showWhere ? whereIs(s) : countText(s.count, (s.youtube || []).length), ...(open ? [] : [lockIcon()]))));
 }
 
 const fileUrl = (p) => p.split("/").map(encodeURIComponent).join("/");
