@@ -35,11 +35,218 @@ const FILES = {
  "se/sem-4/machine-learning": [
   {
    "group": "Syllabus",
-   "files": []
+   "files": [
+    {
+     "name": "SE 206 ML SYLLABUS.pdf",
+     "path": "materials/se/sem-4/machine-learning/syllabus/SE 206 ML SYLLABUS.pdf",
+     "size": 827610
+    }
+   ]
   },
   {
    "group": "Notes",
-   "files": []
+   "files": [
+    {
+     "name": "1 Clustering.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/1 Clustering.pdf",
+     "size": 4072332
+    },
+    {
+     "name": "1 Ensemble learning.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/1 Ensemble learning.pdf",
+     "size": 3355425
+    },
+    {
+     "name": "1 Linea Regression_chapter17.ppt",
+     "path": "materials/se/sem-4/machine-learning/notes/1 Linea Regression_chapter17.ppt",
+     "size": 709632
+    },
+    {
+     "name": "1 logistic-regression.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/1 logistic-regression.pdf",
+     "size": 206978
+    },
+    {
+     "name": "1_SNN.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/1_SNN.pdf",
+     "size": 470709
+    },
+    {
+     "name": "2 Clustering.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/2 Clustering.pdf",
+     "size": 805227
+    },
+    {
+     "name": "2 Ensemble learning.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/2 Ensemble learning.pdf",
+     "size": 350646
+    },
+    {
+     "name": "2 Linear Regression 1_Chapter-17.ppt",
+     "path": "materials/se/sem-4/machine-learning/notes/2 Linear Regression 1_Chapter-17.ppt",
+     "size": 696832
+    },
+    {
+     "name": "2 logistic-regression.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/2 logistic-regression.pdf",
+     "size": 250216
+    },
+    {
+     "name": "2_Basics of Machine Learning.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/2_Basics of Machine Learning.pdf",
+     "size": 604601
+    },
+    {
+     "name": "2_SNN and MLP.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/2_SNN and MLP.pdf",
+     "size": 565298
+    },
+    {
+     "name": "3 Clustering.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/3 Clustering.pdf",
+     "size": 1891646
+    },
+    {
+     "name": "3 logistic-regression.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/3 logistic-regression.pdf",
+     "size": 502255
+    },
+    {
+     "name": "3 RandomForests.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/3 RandomForests.pdf",
+     "size": 25502
+    },
+    {
+     "name": "3_SNN.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/3_SNN.pdf",
+     "size": 203239
+    },
+    {
+     "name": "08 ANN Training.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/08 ANN Training.pdf",
+     "size": 521801
+    },
+    {
+     "name": "Artificial_Neural_Network.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/Artificial_Neural_Network.pdf",
+     "size": 3638890
+    },
+    {
+     "name": "Basics of Machine Learning 01.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/Basics of Machine Learning 01.pdf",
+     "size": 884159
+    },
+    {
+     "name": "Basics of Machine Learning 02.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/Basics of Machine Learning 02.pdf",
+     "size": 604601
+    },
+    {
+     "name": "CART ALGORITHM.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/CART ALGORITHM.pdf",
+     "size": 200091
+    },
+    {
+     "name": "Chapter 6 - Chi-Square 02.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/Chapter 6 - Chi-Square 02.pdf",
+     "size": 365975
+    },
+    {
+     "name": "Chapter 6 - Chi-Square 03.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/Chapter 6 - Chi-Square 03.pdf",
+     "size": 158914
+    },
+    {
+     "name": "Ensemble Learning 1.pptx",
+     "path": "materials/se/sem-4/machine-learning/notes/Ensemble Learning 1.pptx",
+     "size": 1762232
+    },
+    {
+     "name": "Ensemble Learning 2.ppt",
+     "path": "materials/se/sem-4/machine-learning/notes/Ensemble Learning 2.ppt",
+     "size": 998912
+    },
+    {
+     "name": "KNN 3.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/KNN 3.pdf",
+     "size": 1228426
+    },
+    {
+     "name": "Loss Function Handout.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/Loss Function Handout.pdf",
+     "size": 590390
+    },
+    {
+     "name": "Measurement Scale.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/Measurement Scale.pdf",
+     "size": 425307
+    },
+    {
+     "name": "ML class notes post mid sem.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/ML class notes post mid sem.pdf",
+     "size": 12034076
+    },
+    {
+     "name": "MLP Numerical.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/MLP Numerical.pdf",
+     "size": 1419408
+    },
+    {
+     "name": "NaiveBayes 2.ppt",
+     "path": "materials/se/sem-4/machine-learning/notes/NaiveBayes 2.ppt",
+     "size": 424448
+    },
+    {
+     "name": "NaiveBayes.ppt",
+     "path": "materials/se/sem-4/machine-learning/notes/NaiveBayes.ppt",
+     "size": 904704
+    },
+    {
+     "name": "Neural-Networks.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/Neural-Networks.pdf",
+     "size": 1267407
+    },
+    {
+     "name": "PCA notes.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/PCA notes.pdf",
+     "size": 4241734
+    },
+    {
+     "name": "Performance Measures 01.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/Performance Measures 01.pdf",
+     "size": 1202382
+    },
+    {
+     "name": "performance_measures_2.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/performance_measures_2.pdf",
+     "size": 9494028
+    },
+    {
+     "name": "performance_measures_3.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/performance_measures_3.pdf",
+     "size": 508185
+    },
+    {
+     "name": "Study Material_Correlation Analysis.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/Study Material_Correlation Analysis.pdf",
+     "size": 804468
+    },
+    {
+     "name": "Study Material_Feature Engineering.pdf",
+     "path": "materials/se/sem-4/machine-learning/notes/Study Material_Feature Engineering.pdf",
+     "size": 536701
+    },
+    {
+     "name": "SVM 1.ppt",
+     "path": "materials/se/sem-4/machine-learning/notes/SVM 1.ppt",
+     "size": 1071104
+    },
+    {
+     "name": "SVM.ppt",
+     "path": "materials/se/sem-4/machine-learning/notes/SVM.ppt",
+     "size": 420352
+    }
+   ]
   },
   {
    "group": "PYQs",
@@ -58,7 +265,36 @@ const FILES = {
      "folders": []
     }
    ],
-   "files": []
+   "files": [
+    {
+     "name": "ML Endsem 2023.pdf",
+     "path": "materials/se/sem-4/machine-learning/pyqs/endsems/2023/ML Endsem 2023.pdf",
+     "size": 465866,
+     "sub": "Endsems",
+     "folder": "2023"
+    },
+    {
+     "name": "ML Endsem 2024.pdf",
+     "path": "materials/se/sem-4/machine-learning/pyqs/endsems/2024/ML Endsem 2024.pdf",
+     "size": 443613,
+     "sub": "Endsems",
+     "folder": "2024"
+    },
+    {
+     "name": "ML Endsem 2025.pdf",
+     "path": "materials/se/sem-4/machine-learning/pyqs/endsems/2025/ML Endsem 2025.pdf",
+     "size": 736190,
+     "sub": "Endsems",
+     "folder": "2025"
+    },
+    {
+     "name": "ML Endsem 2026.pdf",
+     "path": "materials/se/sem-4/machine-learning/pyqs/endsems/2026/ML Endsem 2026.pdf",
+     "size": 328870,
+     "sub": "Endsems",
+     "folder": "2026"
+    }
+   ]
   },
   {
    "group": "Assignments",
