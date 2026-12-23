@@ -10,20 +10,21 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-const subjects = SITE.semesters.flatMap((sem) => sem.subjects.map((s) => {
-  const key = `sem-${sem.number}/${s.folder}`;
+const branches = SITE.branches.map((b) => ({ ...b, href: "#/" + b.code.toLowerCase(), semesters: Object.keys(b.semesters).map(Number) }));
+const subjects = SITE.branches.flatMap((b, i) => Object.entries(b.semesters).flatMap(([sem, list]) => list.map((s) => {
+  const key = `${b.code.toLowerCase()}/sem-${sem}/${s.folder}`;
   const groups = FILES[key] || [];
-  return { ...s, key, sem: sem.number, groups, count: groups.reduce((n, g) => n + g.files.length, 0) };
-}));
+  return { ...s, key, sem: Number(sem), branch: branches[i], groups, count: groups.reduce((n, g) => n + g.files.length, 0) };
+})));
 
 const linkTo = (s) => "#/" + s.key.split("/").map(encodeURIComponent).join("/");
 const countText = (n) => (n === 0 ? "No files yet" : n === 1 ? "1 file" : `${n} files`);
 const sizeText = (b) => (b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
 
-function subjectRow(s, showSem) {
+function subjectRow(s, showWhere) {
   return el("li", {}, el("a", { className: "subject", href: linkTo(s) },
     el("span", {}, s.name),
-    el("small", {}, showSem ? `Semester ${s.sem}` : countText(s.count))));
+    el("small", {}, showWhere ? `${s.branch.code}, semester ${s.sem}` : countText(s.count))));
 }
 
 function fileRow(f, where) {
@@ -40,20 +41,37 @@ function fileRow(f, where) {
 function home() {
   document.title = SITE.title;
   main.replaceChildren(
-    el("h1", {}, "Pick your semester. Download what you need."),
+    el("h1", {}, "Pick your branch"),
     el("p", { className: "lead" }, SITE.tagline),
-    el("div", { className: "semesters" }, ...SITE.semesters.map((sem) =>
-      el("section", { className: `sem s${sem.number}` },
-        el("h2", {}, `Semester ${sem.number}`),
-        el("ul", {}, ...subjects.filter((s) => s.sem === sem.number).map((s) => subjectRow(s)))))));
+    el("ul", { className: "branches" }, ...branches.map(branchTile)));
+}
+
+function branchTile(b) {
+  const n = subjects.filter((s) => s.branch === b).length;
+  return el("li", {}, el("a", { className: "branch", href: b.href },
+    el("strong", {}, b.code), el("span", {}, b.name),
+    el("small", {}, n === 0 ? "Coming soon" : n === 1 ? "1 subject" : `${n} subjects`)));
+}
+
+function branchPage(b) {
+  document.title = `${b.name} | ${SITE.title}`;
+  main.replaceChildren(
+    el("a", { className: "back", href: "#/" }, "← All branches"),
+    el("h1", { className: "branch-title" }, b.name),
+    el("div", { className: "semesters" }, ...b.semesters.map((n) => {
+      const list = subjects.filter((s) => s.branch === b && s.sem === n);
+      return el("section", { className: `sem s${(n - 1) % 4 + 1}` },
+        el("h2", {}, `Semester ${n}`),
+        list.length ? el("ul", {}, ...list.map((s) => subjectRow(s))) : el("p", { className: "soon" }, "Subjects coming soon."));
+    })));
 }
 
 function subjectPage(s) {
   document.title = `${s.name} | ${SITE.title}`;
   main.replaceChildren(
-    el("a", { className: "back", href: "#/" }, "← All semesters"),
-    el("div", { className: `subject-head s${s.sem}` },
-      el("p", {}, `Semester ${s.sem}`), el("h1", {}, s.name)),
+    el("a", { className: "back", href: s.branch.href }, `← ${s.branch.name}`),
+    el("div", { className: `subject-head s${(s.sem - 1) % 4 + 1}` },
+      el("p", {}, `${s.branch.code}, semester ${s.sem}`), el("h1", {}, s.name)),
     ...s.groups.map((g) => section(g.group, g.files.map((f) => fileRow(f)))),
     section("YouTube playlists", (s.youtube || []).filter((y) => /^https:\/\//.test(y.url || "")).map((y) =>
       el("li", { className: "file" }, el("div", {},
@@ -97,9 +115,19 @@ function dropPage(selectedKey) {
   if (!SITE.upload?.url || !SITE.upload?.key)
     return main.append(el("p", { className: "lead" }, "Uploads aren't open yet. Please check back soon."));
 
-  const subject = el("select", { id: "drop-subject", required: true }, el("option", { value: "" }, "Choose a subject"),
-    ...SITE.semesters.map((sem) => el("optgroup", { label: `Semester ${sem.number}` },
-      ...subjects.filter((s) => s.sem === sem.number).map((s) => el("option", { value: s.key }, s.name)))));
+  const open = branches.filter((b) => subjects.some((s) => s.branch === b));
+  const branch = el("select", { id: "drop-branch", required: true }, el("option", { value: "" }, "Choose a branch"),
+    ...open.map((b) => el("option", { value: b.code }, `${b.name} (${b.code})`)));
+  const subject = el("select", { id: "drop-subject", required: true });
+  const fillSubjects = () => {
+    const mine = subjects.filter((s) => s.branch.code === branch.value);
+    subject.replaceChildren(el("option", { value: "" }, branch.value ? "Choose a subject" : "Choose a branch first"),
+      ...[...new Set(mine.map((s) => s.sem))].map((n) => el("optgroup", { label: `Semester ${n}` },
+        ...mine.filter((s) => s.sem === n).map((s) => el("option", { value: s.key }, s.name)))));
+  };
+  branch.addEventListener("change", fillSubjects);
+  branch.value = subjects.find((s) => s.key === selectedKey)?.branch.code || "";
+  fillSubjects();
   subject.value = selectedKey || "";
   const kind = el("select", { id: "drop-kind" }, ...Object.entries(DROP_SECTIONS).map(([v, t]) => el("option", { value: v }, t)));
   kind.value = "notes";
@@ -107,6 +135,7 @@ function dropPage(selectedKey) {
   const button = el("button", { type: "submit" }, "Upload");
   const status = el("ul", { className: "status", role: "status" });
   const form = el("form", { className: "drop" },
+    el("label", { htmlFor: "drop-branch" }, "Branch"), branch,
     el("label", { htmlFor: "drop-subject" }, "Subject"), subject,
     el("label", { htmlFor: "drop-kind" }, "Section"), kind,
     el("label", { htmlFor: "drop-files" }, "Files"), input,
@@ -139,23 +168,30 @@ function results(query) {
   document.title = `Search | ${SITE.title}`;
   const words = query.toLowerCase().split(/\s+/);
   const hit = (text) => words.every((w) => text.toLowerCase().includes(w));
-  const subs = subjects.filter((s) => hit(`${s.name} semester ${s.sem}`));
+  const exact = (b) => b.code.toLowerCase() === query.toLowerCase();
+  const found = branches.filter((b) => hit(`${b.code} ${b.name}`)).sort((a, b) => exact(b) - exact(a));
+  const place = (s) => `${s.branch.code} ${s.branch.name} semester ${s.sem}`;
+  const subs = subjects.filter((s) => hit(`${s.name} ${place(s)}`));
   const files = subjects.flatMap((s) => s.groups.flatMap((g) => g.files
-    .filter((f) => hit(`${f.name} ${g.group} ${s.name} semester ${s.sem}`))
-    .map((f) => fileRow(f, `${s.name}, semester ${s.sem}`))));
+    .filter((f) => hit(`${f.name} ${g.group} ${s.name} ${place(s)}`))
+    .map((f) => fileRow(f, `${s.name}, ${s.branch.code} semester ${s.sem}`))));
   main.replaceChildren(el("h1", {}, `Results for “${query}”`));
+  if (found.length) main.append(el("section", { className: "group" }, el("h2", {}, "Branches"), el("div", {}, el("ul", { className: "branches" }, ...found.map(branchTile)))));
   if (subs.length) main.append(el("section", { className: "group" }, el("h2", {}, "Subjects"), el("ul", {}, ...subs.map((s) => subjectRow(s, true)))));
   if (files.length) main.append(el("section", { className: "group" }, el("h2", {}, "Files"), el("ul", {}, ...files)));
-  if (!subs.length && !files.length) main.append(el("p", { className: "empty" }, "Nothing matches. Try a shorter word, or browse by semester."));
+  if (!found.length && !subs.length && !files.length) main.append(el("p", { className: "empty" }, "Nothing matches. Try a shorter word, or browse by branch."));
 }
 
 function render() {
+  // Links from when the site only covered Software Engineering.
+  if (/^#\/(drop\/)?sem-/.test(location.hash)) history.replaceState(null, "", location.hash.replace("sem-", "se/sem-"));
   const query = search.value.trim();
   if (query) return results(query);
   if (/^#\/drop(\/|$)/.test(location.hash))
     return dropPage(subjects.find((s) => linkTo(s).replace("#/", "#/drop/") === location.hash)?.key);
   const subject = subjects.find((s) => linkTo(s) === location.hash);
-  subject ? subjectPage(subject) : home();
+  const branch = branches.find((b) => b.href === location.hash.toLowerCase());
+  subject ? subjectPage(subject) : branch ? branchPage(branch) : home();
 }
 
 search.addEventListener("input", render);

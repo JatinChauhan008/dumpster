@@ -1,10 +1,10 @@
-# SE Resources
+# Branch Resources
 
 A static website for sharing study material. No login, ads, tracking or server.
 
 ## Add material
 
-1. Put files in the matching folder, for example `materials/sem-1/subject-1/notes/`.
+1. Put files in the matching folder, for example `materials/se/sem-4/machine-learning/notes/`.
    Each subject has `syllabus`, `notes`, `pyqs`, `assignments` and `books`. Any other folder you add becomes its own section.
 2. Run `node build.js`.
 3. Open `index.html` to check, then publish (see below).
@@ -20,6 +20,11 @@ Add them to the subject's `youtube` and `suggestions` lists in `subjects.js`. Th
 Uploads go to a private Supabase storage bucket called `drops`. Visitors can add files but can't see or delete them.
 To open it, run `supabase.sql` in a Supabase project, then fill in `upload` in `subjects.js` with the project URL and publishable key.
 Review dropped files in the Supabase dashboard, copy good ones into `materials/`, and run `node build.js`.
+
+## Add subjects
+
+In `subjects.js`, find the branch and semester and add a line like the example at the top of the file.
+Then run `node build.js`, which creates the subject's folders in `materials/`.
 
 ## Rename subjects
 
