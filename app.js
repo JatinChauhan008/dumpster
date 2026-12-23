@@ -21,6 +21,10 @@ const subjects = SITE.branches.flatMap((b, i) => Object.entries(b.semesters).fla
   return { ...s, key, sem: Number(sem), branch: branches[i], groups, count: groups.reduce((n, g) => n + g.files.length, 0) };
 })));
 
+// With a single branch, its semesters are the home page and there is no list of branches.
+const only = branches.length === 1 ? branches[0] : null;
+
+const whereIs = (s) => (only ? `Semester ${s.sem}` : `${s.branch.code}, semester ${s.sem}`);
 const linkTo = (s) => "#/" + s.key.split("/").map(encodeURIComponent).join("/");
 const countText = (n) => (n === 0 ? "No files yet" : n === 1 ? "1 file" : `${n} files`);
 const sizeText = (b) => (b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
@@ -35,7 +39,7 @@ function subjectRow(s, showWhere) {
   const open = hasMaterial(s);
   return el("li", {}, el(open ? "a" : "div", open ? { className: "subject", href: linkTo(s) } : { className: "subject locked" },
     el("span", {}, s.name),
-    el("small", {}, showWhere ? `${s.branch.code}, semester ${s.sem}` : countText(s.count), ...(open ? [] : [lockIcon()]))));
+    el("small", {}, showWhere ? whereIs(s) : countText(s.count), ...(open ? [] : [lockIcon()]))));
 }
 
 const fileUrl = (p) => p.split("/").map(encodeURIComponent).join("/");
@@ -56,6 +60,7 @@ function fileRow(f, where) {
 }
 
 function home() {
+  if (only) return branchPage(only);
   document.title = SITE.title;
   main.replaceChildren(
     el("div", { className: "intro" },
@@ -73,10 +78,13 @@ function branchTile(b) {
 }
 
 function branchPage(b) {
-  document.title = `${b.name} | ${SITE.title}`;
+  document.title = only ? SITE.title : `${b.name} | ${SITE.title}`;
   main.replaceChildren(
-    el("a", { className: "back", href: "#/" }, "← All branches"),
-    el("h1", {}, b.name + " ", el("span", {}, b.code)),
+    ...(only ? [el("div", { className: "intro" },
+      el("h1", {}, "Study material ", el("span", {}, `for ${b.name}`)),
+      el("p", { className: "lead" }, SITE.tagline))]
+    : [el("a", { className: "back", href: "#/" }, "← All branches"),
+      el("h1", {}, b.name + " ", el("span", {}, b.code))]),
     el("div", { className: "semesters" }, ...b.semesters.map((n) => {
       const list = subjects.filter((s) => s.branch === b && s.sem === n);
       const open = list.some(hasMaterial);
@@ -90,8 +98,8 @@ function subjectPage(s) {
   const jump = el("nav", { className: "jump", ariaLabel: "Sections" });
   document.title = `${s.name} | ${SITE.title}`;
   main.replaceChildren(
-    el("a", { className: "back", href: s.branch.href }, `← ${s.branch.name}`),
-    el("h1", {}, s.name + " ", el("span", {}, `${s.branch.code}, semester ${s.sem}`)),
+    el("a", { className: "back", href: only ? "#/" : s.branch.href }, only ? "← All subjects" : `← ${s.branch.name}`),
+    el("h1", {}, s.name + " ", el("span", {}, whereIs(s))),
     jump,
     ...s.groups.map((g) => (g.subs ? splitSection(g) : section(g.group, g.files.map((f) => fileRow(f))))),
     section("YouTube playlists", (s.youtube || []).filter((y) => /^https:\/\//.test(y.url || "")).map((y) =>
@@ -171,7 +179,7 @@ function dropPage(selectedKey) {
         ...mine.filter((s) => s.sem === n).map((s) => el("option", { value: s.key }, s.name)))));
   };
   branch.addEventListener("change", fillSubjects);
-  branch.value = subjects.find((s) => s.key === selectedKey)?.branch.code || "";
+  branch.value = subjects.find((s) => s.key === selectedKey)?.branch.code || only?.code || "";
   fillSubjects();
   subject.value = selectedKey || "";
   const kind = el("select", { id: "drop-kind" }, ...Object.entries(DROP_SECTIONS).map(([v, t]) => el("option", { value: v }, t)));
@@ -180,7 +188,7 @@ function dropPage(selectedKey) {
   const button = el("button", { type: "submit" }, "Upload");
   const status = el("ul", { className: "status", role: "status" });
   const form = el("form", { className: "drop" },
-    el("label", { htmlFor: "drop-branch" }, "Branch"), branch,
+    ...(only ? [] : [el("label", { htmlFor: "drop-branch" }, "Branch"), branch]),
     el("label", { htmlFor: "drop-subject" }, "Subject"), subject,
     el("label", { htmlFor: "drop-kind" }, "Section"), kind,
     el("label", { htmlFor: "drop-files" }, "Files"), input,
@@ -214,17 +222,17 @@ function results(query) {
   const words = query.toLowerCase().split(/\s+/);
   const hit = (text) => words.every((w) => text.toLowerCase().includes(w));
   const exact = (b) => b.code.toLowerCase() === query.toLowerCase();
-  const found = branches.filter((b) => hit(`${b.code} ${b.name}`)).sort((a, b) => exact(b) - exact(a));
+  const found = only ? [] : branches.filter((b) => hit(`${b.code} ${b.name}`)).sort((a, b) => exact(b) - exact(a));
   const place = (s) => `${s.branch.code} ${s.branch.name} semester ${s.sem}`;
   const subs = subjects.filter((s) => hit(`${s.name} ${place(s)}`));
   const files = subjects.flatMap((s) => s.groups.flatMap((g) => g.files
     .filter((f) => hit(`${f.name} ${g.group} ${f.sub || ""} ${f.folder || ""} ${s.name} ${place(s)}`))
-    .map((f) => fileRow(f, `${s.name}, ${s.branch.code} semester ${s.sem}${f.sub ? `, ${f.sub}` : ""}${f.folder ? ` ${f.folder}` : ""}`))));
+    .map((f) => fileRow(f, `${s.name}, ${whereIs(s)}${f.sub ? `, ${f.sub}` : ""}${f.folder ? ` ${f.folder}` : ""}`))));
   main.replaceChildren(el("h1", { className: "results" }, "Results for ", el("span", {}, `“${query}”`)));
   if (found.length) main.append(el("section", { className: "group" }, el("h2", {}, "Branches"), el("div", {}, el("ul", { className: "branches" }, ...found.map(branchTile)))));
   if (subs.length) main.append(el("section", { className: "group" }, el("h2", {}, "Subjects"), el("ul", {}, ...subs.map((s) => subjectRow(s, true)))));
   if (files.length) main.append(el("section", { className: "group" }, el("h2", {}, "Files"), el("ul", {}, ...files)));
-  if (!found.length && !subs.length && !files.length) main.append(el("p", { className: "empty" }, "Nothing matches. Try a shorter word, or browse by branch."));
+  if (!found.length && !subs.length && !files.length) main.append(el("p", { className: "empty" }, only ? "Nothing matches. Try a shorter word." : "Nothing matches. Try a shorter word, or browse by branch."));
 }
 
 // The file a #/read/ address points to, and its subject.

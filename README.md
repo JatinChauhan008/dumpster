@@ -1,6 +1,6 @@
-# DumpsterDTU.com
+# Dumpster
 
-A static website for sharing study material. No login, ads, tracking or server.
+A static website for sharing study material for DTU's Software Engineering branch. No login, ads, tracking or server.
 
 ## Add material
 
@@ -29,8 +29,10 @@ Review dropped files in the Supabase dashboard, copy good ones into `materials/`
 
 ## Add subjects
 
-In `subjects.js`, find the branch and semester and add a line like the example at the top of the file.
+In `subjects.js`, find the semester and add a line like the example at the top of the file.
 Then run `node build.js`, which creates the subject's folders in `materials/`.
+
+To cover another branch, add it to `branches` in `subjects.js`. With more than one, the home page lists the branches again. Commit `9afb81d` has the 2025 scheme subjects for CSE, CSDA, MCE, EE, CE, CHE, BT and EP.
 
 ## Rename subjects
 
