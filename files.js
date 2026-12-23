@@ -11,6 +11,10 @@ const FILES = {
   },
   {
    "group": "PYQs",
+   "subs": [
+    "Endsems",
+    "Midsems"
+   ],
    "files": []
   },
   {
@@ -33,6 +37,10 @@ const FILES = {
   },
   {
    "group": "PYQs",
+   "subs": [
+    "Endsems",
+    "Midsems"
+   ],
    "files": []
   },
   {
@@ -55,6 +63,10 @@ const FILES = {
   },
   {
    "group": "PYQs",
+   "subs": [
+    "Endsems",
+    "Midsems"
+   ],
    "files": []
   },
   {
@@ -77,6 +89,10 @@ const FILES = {
   },
   {
    "group": "PYQs",
+   "subs": [
+    "Endsems",
+    "Midsems"
+   ],
    "files": []
   },
   {
@@ -99,6 +115,10 @@ const FILES = {
   },
   {
    "group": "PYQs",
+   "subs": [
+    "Endsems",
+    "Midsems"
+   ],
    "files": []
   },
   {

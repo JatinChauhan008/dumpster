@@ -72,7 +72,7 @@ function subjectPage(s) {
     el("a", { className: "back", href: s.branch.href }, `← ${s.branch.name}`),
     el("div", { className: `subject-head s${(s.sem - 1) % 4 + 1}` },
       el("p", {}, `${s.branch.code}, semester ${s.sem}`), el("h1", {}, s.name)),
-    ...s.groups.map((g) => section(g.group, g.files.map((f) => fileRow(f)))),
+    ...s.groups.map((g) => (g.subs ? splitSection(g) : section(g.group, g.files.map((f) => fileRow(f))))),
     section("YouTube playlists", (s.youtube || []).filter((y) => /^https:\/\//.test(y.url || "")).map((y) =>
       el("li", { className: "file" }, el("div", {},
         el("a", { href: y.url, target: "_blank", rel: "noopener" }, y.title || y.url))))),
@@ -82,12 +82,24 @@ function subjectPage(s) {
       el("a", { href: linkTo(s).replace("#/", "#/drop/") }, "Drop material for this subject")));
 }
 
-function section(title, rows) {
-  return el("section", { className: "group" }, el("h2", {}, title),
-    rows.length ? el("ul", {}, ...rows) : el("p", { className: "none" }, "Nothing here yet."));
+// PYQs: one list per folder, plus any files sitting directly in pyqs/.
+function splitSection(g) {
+  const rows = (sub) => g.files.filter((f) => f.sub === sub).map((f) => fileRow(f));
+  const loose = rows(undefined);
+  return el("section", { className: "group" }, el("h2", {}, g.group),
+    ...g.subs.flatMap((sub) => [el("h3", {}, sub), listOrNone(rows(sub))]),
+    ...(loose.length ? [el("h3", {}, "Other"), listOrNone(loose)] : []));
 }
 
-const DROP_SECTIONS = { syllabus: "Syllabus", notes: "Notes", pyqs: "PYQs", assignments: "Assignments", books: "Books" };
+function listOrNone(rows) {
+  return rows.length ? el("ul", {}, ...rows) : el("p", { className: "none" }, "Nothing here yet.");
+}
+
+function section(title, rows) {
+  return el("section", { className: "group" }, el("h2", {}, title), listOrNone(rows));
+}
+
+const DROP_SECTIONS = { syllabus: "Syllabus", notes: "Notes", "pyqs/endsems": "PYQs: Endsems", "pyqs/midsems": "PYQs: Midsems", assignments: "Assignments", books: "Books" };
 // Keep the types and size limit in step with supabase.sql, which is what enforces them.
 const DROP_TYPES = ["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "jpg", "jpeg", "png", "zip"];
 const DROP_MAX = 50 * 1024 * 1024;
@@ -173,8 +185,8 @@ function results(query) {
   const place = (s) => `${s.branch.code} ${s.branch.name} semester ${s.sem}`;
   const subs = subjects.filter((s) => hit(`${s.name} ${place(s)}`));
   const files = subjects.flatMap((s) => s.groups.flatMap((g) => g.files
-    .filter((f) => hit(`${f.name} ${g.group} ${s.name} ${place(s)}`))
-    .map((f) => fileRow(f, `${s.name}, ${s.branch.code} semester ${s.sem}`))));
+    .filter((f) => hit(`${f.name} ${g.group} ${f.sub || ""} ${s.name} ${place(s)}`))
+    .map((f) => fileRow(f, `${s.name}, ${s.branch.code} semester ${s.sem}${f.sub ? `, ${f.sub}` : ""}`))));
   main.replaceChildren(el("h1", {}, `Results for “${query}”`));
   if (found.length) main.append(el("section", { className: "group" }, el("h2", {}, "Branches"), el("div", {}, el("ul", { className: "branches" }, ...found.map(branchTile)))));
   if (subs.length) main.append(el("section", { className: "group" }, el("h2", {}, "Subjects"), el("ul", {}, ...subs.map((s) => subjectRow(s, true)))));

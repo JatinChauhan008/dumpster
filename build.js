@@ -6,6 +6,7 @@ const path = require("path");
 const ROOT = __dirname;
 const MATERIALS = path.join(ROOT, "materials");
 const CATEGORIES = { syllabus: "Syllabus", notes: "Notes", pyqs: "PYQs", assignments: "Assignments", books: "Books" };
+const PYQ_FOLDERS = { endsems: "Endsems", midsems: "Midsems" };
 
 const SITE = new Function(fs.readFileSync(path.join(ROOT, "subjects.js"), "utf8") + "\nreturn SITE;")();
 const list = (dir) => fs.readdirSync(dir, { withFileTypes: true })
@@ -29,7 +30,7 @@ for (const branch of SITE.branches) {
     if (known.has(key)) throw new Error(`Two subjects share the folder ${key}. Give each its own folder in subjects.js.`);
     known.add(key);
     const dir = path.join(MATERIALS, key);
-    for (const c of Object.keys(CATEGORIES)) fs.mkdirSync(path.join(dir, c), { recursive: true });
+    for (const c of [...Object.keys(CATEGORIES), ...Object.keys(PYQ_FOLDERS).map((p) => `pyqs/${p}`)]) fs.mkdirSync(path.join(dir, c), { recursive: true });
 
     for (const y of subject.youtube || [])
       if (!/^https:\/\//.test(y.url || "")) console.warn(`Warning: a playlist for ${subject.name} needs a url starting with https://, so it won't show.`);
@@ -38,10 +39,11 @@ for (const branch of SITE.branches) {
     for (const file of walk(dir)) {
       const parts = path.relative(dir, file).split(path.sep);
       const group = parts.length === 1 ? "Other" : CATEGORIES[parts[0].toLowerCase()] || parts[0];
+      const sub = group === CATEGORIES.pyqs && parts.length > 2 ? PYQ_FOLDERS[parts[1].toLowerCase()] : undefined;
       const size = fs.statSync(file).size;
       const rel = path.relative(ROOT, file).split(path.sep).join("/");
       if (size > 100 * 1024 * 1024) console.warn(`Warning: ${rel} is over 100 MB, which GitHub will reject.`);
-      (groups[group] ||= []).push({ name: path.basename(file), path: rel, size });
+      (groups[group] ||= []).push({ name: path.basename(file), path: rel, size, ...(sub && { sub }) });
       total++;
     }
     const order = [...Object.values(CATEGORIES)];
@@ -50,6 +52,7 @@ for (const branch of SITE.branches) {
       .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
       .map((g) => ({
         group: g,
+        ...(g === CATEGORIES.pyqs && { subs: Object.values(PYQ_FOLDERS) }),
         files: groups[g].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })),
       }));
   }

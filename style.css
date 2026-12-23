@@ -72,3 +72,5 @@ footer { padding-block: 20px; border-top: 1px solid var(--line); color: var(--mu
 .branch:hover span { text-decoration: underline; }
 .branch-title { margin-bottom: 24px; }
 .soon { margin: 0; padding: 13px 18px; color: var(--muted); }
+
+.group h3 { margin: 16px 0 8px; font-size: 1rem; }
