@@ -1,3 +1,6 @@
+/* Plus Jakarta Sans, stored here so visitors aren't sent to a font service. License: fonts/LICENSE.txt */
+@font-face { font-family: "Plus Jakarta Sans Variable"; font-weight: 200 800; font-display: swap;
+  src: url("fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); }
 :root {
   color-scheme: light;
   --bg: #fdfdfd; --panel: #f2f3f5; --panel-hover: #e9ebee; --ink: #0d1117; --body: #4b5462; --muted: #69717d; --line: #e6e8eb;
