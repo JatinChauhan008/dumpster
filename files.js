@@ -640,6 +640,358 @@ const FILES = {
    "files": []
   }
  ],
+ "cse/sem-5/compiler-design": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "cse/sem-5/machine-learning": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "cse/sem-5/parallel-computer-architecture": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "cse/sem-5/engineering-economics": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "cse/sem-6/information-and-network-security": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "cse/sem-6/data-warehousing-and-data-mining": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "cse/sem-6/fundamentals-of-management": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "cse/sem-7/b-tech-project-i": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "cse/sem-7/internship": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "cse/sem-7/indian-knowledge-system": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "cse/sem-8/b-tech-project-ii": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
  "se/sem-4/object-oriented-software-engineering": [
   {
    "group": "Syllabus",
@@ -699,7 +1051,8 @@ const FILES = {
     {
      "name": "1 Linea Regression_chapter17.ppt",
      "path": "materials/se/sem-4/machine-learning/notes/1 Linea Regression_chapter17.ppt",
-     "size": 709632
+     "size": 709632,
+     "view": "previews/se/sem-4/machine-learning/notes/1 Linea Regression_chapter17.ppt.pdf"
     },
     {
      "name": "1 logistic-regression.pdf",
@@ -724,7 +1077,8 @@ const FILES = {
     {
      "name": "2 Linear Regression 1_Chapter-17.ppt",
      "path": "materials/se/sem-4/machine-learning/notes/2 Linear Regression 1_Chapter-17.ppt",
-     "size": 696832
+     "size": 696832,
+     "view": "previews/se/sem-4/machine-learning/notes/2 Linear Regression 1_Chapter-17.ppt.pdf"
     },
     {
      "name": "2 logistic-regression.pdf",
@@ -799,12 +1153,14 @@ const FILES = {
     {
      "name": "Ensemble Learning 1.pptx",
      "path": "materials/se/sem-4/machine-learning/notes/Ensemble Learning 1.pptx",
-     "size": 1762232
+     "size": 1762232,
+     "view": "previews/se/sem-4/machine-learning/notes/Ensemble Learning 1.pptx.pdf"
     },
     {
      "name": "Ensemble Learning 2.ppt",
      "path": "materials/se/sem-4/machine-learning/notes/Ensemble Learning 2.ppt",
-     "size": 998912
+     "size": 998912,
+     "view": "previews/se/sem-4/machine-learning/notes/Ensemble Learning 2.ppt.pdf"
     },
     {
      "name": "KNN 3.pdf",
@@ -834,12 +1190,14 @@ const FILES = {
     {
      "name": "NaiveBayes 2.ppt",
      "path": "materials/se/sem-4/machine-learning/notes/NaiveBayes 2.ppt",
-     "size": 424448
+     "size": 424448,
+     "view": "previews/se/sem-4/machine-learning/notes/NaiveBayes 2.ppt.pdf"
     },
     {
      "name": "NaiveBayes.ppt",
      "path": "materials/se/sem-4/machine-learning/notes/NaiveBayes.ppt",
-     "size": 904704
+     "size": 904704,
+     "view": "previews/se/sem-4/machine-learning/notes/NaiveBayes.ppt.pdf"
     },
     {
      "name": "Neural-Networks.pdf",
@@ -879,12 +1237,14 @@ const FILES = {
     {
      "name": "SVM 1.ppt",
      "path": "materials/se/sem-4/machine-learning/notes/SVM 1.ppt",
-     "size": 1071104
+     "size": 1071104,
+     "view": "previews/se/sem-4/machine-learning/notes/SVM 1.ppt.pdf"
     },
     {
      "name": "SVM.ppt",
      "path": "materials/se/sem-4/machine-learning/notes/SVM.ppt",
-     "size": 420352
+     "size": 420352,
+     "view": "previews/se/sem-4/machine-learning/notes/SVM.ppt.pdf"
     }
    ]
   },
@@ -1681,6 +2041,358 @@ const FILES = {
    "files": []
   }
  ],
+ "mce/sem-5/theory-of-computation": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "mce/sem-5/stochastic-processes": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "mce/sem-5/computer-networks": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "mce/sem-5/fundamentals-of-management": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "mce/sem-6/mathematical-modelling-and-simulation": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "mce/sem-6/financial-engineering": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "mce/sem-6/engineering-economics": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "mce/sem-7/b-tech-project-i": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "mce/sem-7/internship": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "mce/sem-7/indian-knowledge-system": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "mce/sem-8/b-tech-project-ii": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
  "ee/sem-1/mathematics-i": [
   {
    "group": "Syllabus",
@@ -2290,6 +3002,358 @@ const FILES = {
   }
  ],
  "ee/sem-4/linear-integrated-circuit": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ee/sem-5/power-electronics": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ee/sem-5/power-system-analysis": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ee/sem-5/microprocessor-and-microcontroller-applications": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ee/sem-5/engineering-economics": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ee/sem-6/electric-drives": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ee/sem-6/power-system-control-stability-and-protection": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ee/sem-6/fundamentals-of-management": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ee/sem-7/b-tech-project-i": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ee/sem-7/internship": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ee/sem-7/indian-knowledge-system": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ee/sem-8/b-tech-project-ii": [
   {
    "group": "Syllabus",
    "files": []
@@ -2961,6 +4025,358 @@ const FILES = {
    "files": []
   }
  ],
+ "ce/sem-5/geotechnical-engineering": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ce/sem-5/environmental-engineering-ii": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ce/sem-5/transportation-engineering": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ce/sem-5/fundamentals-of-management": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ce/sem-6/design-of-steel-structures": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ce/sem-6/water-resource-engineering": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ce/sem-6/engineering-economics": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ce/sem-7/b-tech-project-i": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ce/sem-7/internship": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ce/sem-7/indian-knowledge-system": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ce/sem-8/b-tech-project-ii": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
  "che/sem-1/mathematics-i": [
   {
    "group": "Syllabus",
@@ -3570,6 +4986,358 @@ const FILES = {
   }
  ],
  "che/sem-4/fluid-mechanics": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "che/sem-5/polymeric-materials": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "che/sem-5/mass-transfer-i": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "che/sem-5/chemical-process-technology": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "che/sem-5/fundamentals-of-management": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "che/sem-6/chemical-reaction-engineering-ii": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "che/sem-6/mass-transfer-ii": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "che/sem-6/engineering-economics": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "che/sem-7/b-tech-project-i": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "che/sem-7/internship": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "che/sem-7/indian-knowledge-system": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "che/sem-8/b-tech-project-ii": [
   {
    "group": "Syllabus",
    "files": []
@@ -4241,6 +6009,358 @@ const FILES = {
    "files": []
   }
  ],
+ "bt/sem-5/immunology-and-immuno-technology": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "bt/sem-5/genetic-engineering": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "bt/sem-5/environmental-biotechnology": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "bt/sem-5/engineering-economics": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "bt/sem-6/plant-biotechnology": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "bt/sem-6/animal-biotechnology": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "bt/sem-6/fundamentals-of-management": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "bt/sem-7/b-tech-project-i": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "bt/sem-7/internship": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "bt/sem-7/indian-knowledge-system": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "bt/sem-8/b-tech-project-ii": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
  "ep/sem-1/mathematics-i": [
   {
    "group": "Syllabus",
@@ -4850,6 +6970,358 @@ const FILES = {
   }
  ],
  "ep/sem-4/condensed-matter-physics": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ep/sem-5/advanced-semiconductor-and-microwave-devices": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ep/sem-5/atomic-and-molecular-physics": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ep/sem-5/fundamentals-of-quantum-computation": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ep/sem-5/fundamentals-of-management": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ep/sem-6/fiber-optics-and-optical-communication": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ep/sem-6/energy-storage-and-conversion-technologies": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ep/sem-6/engineering-economics": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ep/sem-7/b-tech-project-i": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ep/sem-7/internship": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ep/sem-7/indian-knowledge-system": [
+  {
+   "group": "Syllabus",
+   "files": []
+  },
+  {
+   "group": "Notes",
+   "files": []
+  },
+  {
+   "group": "PYQs",
+   "subs": [
+    {
+     "name": "Endsems",
+     "folders": []
+    },
+    {
+     "name": "Midsems",
+     "folders": []
+    }
+   ],
+   "files": []
+  },
+  {
+   "group": "Assignments",
+   "files": []
+  },
+  {
+   "group": "Books",
+   "files": []
+  }
+ ],
+ "ep/sem-8/b-tech-project-ii": [
   {
    "group": "Syllabus",
    "files": []

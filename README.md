@@ -7,13 +7,19 @@ A static website for sharing study material. No login, ads, tracking or server.
 1. Put files in the matching folder, for example `materials/se/sem-4/machine-learning/notes/`.
    Each subject has `syllabus`, `notes`, `pyqs`, `assignments` and `books`. Past papers go in `pyqs/endsems` or `pyqs/midsems`, and you can add year folders inside those, like `pyqs/endsems/2025`. Any other folder you add becomes its own section.
 2. Run `node build.js`.
+   For PowerPoint files, first run `powershell -ExecutionPolicy Bypass -File previews.ps1`. It uses PowerPoint to make PDF copies in `previews/`, so they can be read on the site.
 3. Open `index.html` to check, then publish (see below).
 
 The file name is what students see, so use clear ones like `Unit 1 - Introduction.pdf`.
 
+## Reader
+
+PDFs open inside the site with PDF.js, which is stored in `vendor/`. The code is in `reader.js`.
+Browsers block it when `index.html` is opened straight from a folder, so files open in a new tab there. To try the reader on your computer, run `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/.
+
 ## Playlists and suggestions from seniors
 
-Add them to the subject's `youtube` and `suggestions` lists in `subjects.js`. The top of that file shows the format.
+Add them to the subject's `youtube` and `suggestions` lists in `subjects.js`. The top of that file shows the format. Then run `node build.js`, so visitors get the new version.
 
 ## Drop material page
 

@@ -25,19 +25,32 @@ const linkTo = (s) => "#/" + s.key.split("/").map(encodeURIComponent).join("/");
 const countText = (n) => (n === 0 ? "No files yet" : n === 1 ? "1 file" : `${n} files`);
 const sizeText = (b) => (b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
 
+// A subject is unlocked once it has a file, a playlist or a suggestion.
+// A semester or branch is unlocked once any of its subjects is.
+const hasMaterial = (s) => s.count > 0 || (s.youtube || []).length > 0 || (s.suggestions || []).length > 0;
+const lockIcon = () => el("i", { className: "lock", role: "img", "aria-label": "Locked, no material yet", title: "No material yet" });
+
+// Locked subjects aren't links, since there is nothing to open.
 function subjectRow(s, showWhere) {
-  return el("li", {}, el("a", { className: "subject", href: linkTo(s) },
+  const open = hasMaterial(s);
+  return el("li", {}, el(open ? "a" : "div", open ? { className: "subject", href: linkTo(s) } : { className: "subject locked" },
     el("span", {}, s.name),
-    el("small", {}, showWhere ? `${s.branch.code}, semester ${s.sem}` : countText(s.count))));
+    el("small", {}, showWhere ? `${s.branch.code}, semester ${s.sem}` : countText(s.count), ...(open ? [] : [lockIcon()]))));
 }
 
+const fileUrl = (p) => p.split("/").map(encodeURIComponent).join("/");
+// PDFs open in the reader (reader.js), and so do PowerPoints that have a PDF copy in previews/.
+// Browsers don't let the reader work when index.html is opened straight from a folder, so files open in a tab there.
+const canRead = (f) => location.protocol !== "file:" && Boolean(f.view || /\.pdf$/i.test(f.name));
+const readLink = (f) => "#/read/" + fileUrl(f.path.replace(/^materials\//, ""));
+
 function fileRow(f, where) {
-  const url = f.path.split("/").map(encodeURIComponent).join("/");
+  const url = fileUrl(f.path);
   const dot = f.name.lastIndexOf(".");
   const type = dot > 0 ? f.name.slice(dot + 1).toUpperCase() + ", " : "";
   return el("li", { className: "file" },
     el("div", {},
-      el("a", { href: url, target: "_blank", rel: "noopener" }, dot > 0 ? f.name.slice(0, dot) : f.name),
+      el("a", canRead(f) ? { href: readLink(f) } : { href: url, target: "_blank", rel: "noopener" }, dot > 0 ? f.name.slice(0, dot) : f.name),
       el("small", {}, type + sizeText(f.size) + (where ? ` · ${where}` : ""))),
     el("a", { className: "download pill", href: url, download: f.name, ariaLabel: `Download ${f.name}` }, "Download"));
 }
@@ -52,9 +65,10 @@ function home() {
 }
 
 function branchTile(b) {
-  const n = subjects.filter((s) => s.branch === b).length;
-  return el("li", {}, el("a", { className: n ? "branch ready" : "branch", href: b.href },
-    el("strong", {}, b.code), el("span", {}, b.name),
+  const list = subjects.filter((s) => s.branch === b);
+  const n = list.length, open = list.some(hasMaterial);
+  return el("li", {}, el("a", { className: open ? "branch ready" : "branch", href: b.href },
+    el("strong", {}, b.code, ...(open ? [] : [lockIcon()])), el("span", {}, b.name),
     el("small", {}, n === 0 ? "Coming soon" : n === 1 ? "1 subject" : `${n} subjects`)));
 }
 
@@ -65,8 +79,9 @@ function branchPage(b) {
     el("h1", {}, b.name + " ", el("span", {}, b.code)),
     el("div", { className: "semesters" }, ...b.semesters.map((n) => {
       const list = subjects.filter((s) => s.branch === b && s.sem === n);
-      return el("section", { className: `sem s${(n - 1) % 4 + 1}${list.length ? "" : " bare"}` },
-        el("h2", {}, `Semester ${n}`),
+      const open = list.some(hasMaterial);
+      return el("section", { className: `sem s${(n - 1) % 4 + 1}${open ? "" : " bare"}` },
+        el("h2", {}, `Semester ${n}`, ...(open ? [] : [lockIcon()])),
         list.length ? el("ul", {}, ...list.map((s) => subjectRow(s))) : el("p", { className: "soon" }, "Subjects coming soon."));
     })));
 }
@@ -212,11 +227,25 @@ function results(query) {
   if (!found.length && !subs.length && !files.length) main.append(el("p", { className: "empty" }, "Nothing matches. Try a shorter word, or browse by branch."));
 }
 
+// The file a #/read/ address points to, and its subject.
+function findRead(hash) {
+  let path;
+  try { path = "materials/" + decodeURIComponent(hash.slice("#/read/".length)); } catch { return; }
+  for (const subject of subjects)
+    for (const g of subject.groups) {
+      const file = g.files.find((f) => f.path === path && canRead(f));
+      if (file) return { file, subject };
+    }
+}
+
 function render() {
   // Links from when the site only covered Software Engineering.
   if (/^#\/(drop\/)?sem-/.test(location.hash)) history.replaceState(null, "", location.hash.replace("sem-", "se/sem-"));
   const query = search.value.trim();
+  const reading = !query && location.hash.startsWith("#/read/") && findRead(location.hash);
+  closeReader(Boolean(reading));
   if (query) return results(query);
+  if (reading) return readerPage(reading);
   if (/^#\/drop(\/|$)/.test(location.hash))
     return dropPage(subjects.find((s) => linkTo(s).replace("#/", "#/drop/") === location.hash)?.key);
   const subject = subjects.find((s) => linkTo(s) === location.hash);

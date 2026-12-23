@@ -74,7 +74,15 @@ h1 + .lead { margin-top: 20px; }
 .subject { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0; text-decoration: none; }
 .subject span { overflow-wrap: anywhere; }
 .subject small { white-space: nowrap; }
-.subject:hover span { text-decoration: underline; text-underline-offset: 3px; }
+a.subject:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+.lock { display: inline-block; flex: none; width: 20px; height: 20px; background: var(--muted);
+  -webkit-mask: var(--lock) center / contain no-repeat; mask: var(--lock) center / contain no-repeat;
+  --lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2.5'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E"); }
+.branch strong { display: flex; justify-content: space-between; align-items: center; }
+.sem h2 .lock { margin-left: auto; }
+.subject .lock { width: 15px; height: 15px; margin-left: 8px; vertical-align: -2px; }
+.subject.locked { color: var(--muted); cursor: not-allowed; }
 
 .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 16px; }
 .jump .pill { padding-inline: 16px; }
@@ -123,3 +131,61 @@ footer { padding-block: 24px; border-top: 1px solid var(--line); color: var(--mu
 }
 @media (max-width: 420px) { .brand { font-size: 1rem; } .brand img { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Reader: fills the window, and only the document scrolls. */
+[hidden] { display: none !important; }
+.reading .page { height: 100vh; height: 100dvh; min-height: 0; max-width: none; border: 0; }
+.reading header { padding-block: 10px; }
+.reading footer { display: none; }
+.reading main { min-height: 0; padding: 0; background: var(--bg); }
+.reader { display: flex; flex-direction: column; height: 100%; }
+.bar { display: flex; align-items: center; gap: 6px 8px; padding: 6px 16px; border-block: 1px solid var(--line); }
+.bar h1 { flex: 1; min-width: 0; padding-inline: 8px; overflow: hidden; font-size: 1rem; line-height: 1.4; letter-spacing: 0; text-overflow: ellipsis; white-space: nowrap; }
+.tools, .at { display: flex; align-items: center; gap: 4px; }
+.at { gap: 8px; margin-right: 8px; color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.at input { width: 58px; min-height: 36px; padding: 4px; font: inherit; text-align: center; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; appearance: textfield; -moz-appearance: textfield; }
+.at input::-webkit-inner-spin-button { display: none; }
+.tool { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 0; font: inherit; font-size: 1.1rem; color: var(--ink); background: none; border: 0; border-radius: 12px; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.tool.wide { padding-inline: 12px; font-size: .95rem; font-weight: 500; }
+.tool:hover, .tool[aria-expanded="true"] { background: var(--panel); }
+.tool:disabled { opacity: .4; cursor: default; }
+.level { min-width: 48px; text-align: center; color: var(--muted); font-size: .9rem; }
+.desk { position: relative; display: flex; flex: 1; min-height: 0; }
+.files { flex: none; width: 270px; padding: 16px 12px 32px; overflow-y: auto; border-right: 1px solid var(--line); background: var(--bg); }
+.files h2 { margin: 16px 12px 6px; font-size: .9rem; color: var(--muted); }
+.files h2:first-child { margin-top: 0; }
+.files a { display: block; padding: 8px 12px; border-radius: 10px; font-size: .92rem; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
+.files a:hover, .files a[aria-current] { background: var(--panel); }
+.files a[aria-current] { font-weight: 600; }
+.stage { position: relative; flex: 1; min-width: 0; }
+.viewer { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 12px; overflow: auto scroll; overflow-anchor: none; background: var(--panel); }
+.viewer:focus-visible { outline-offset: -2px; }
+.sheet { position: relative; flex: none; margin-inline: auto; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .18); }
+.sheet canvas { display: block; width: 100%; height: 100%; }
+.bad-page { padding: 32px; text-align: center; color: #4b5462; }
+.note { position: absolute; left: 50%; bottom: 24px; max-width: calc(100% - 32px); padding: 10px 18px; transform: translateX(-50%); color: var(--btn-ink); background: var(--btn); border-radius: 22px; font-size: .95rem; text-align: center; }
+.note button { margin-left: 8px; padding: 0; font: inherit; font-weight: 600; color: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+
+/* Invisible text over each page, so it can be selected and copied. From PDF.js (Apache 2.0). */
+.textLayer { --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); --scale-round-x: 1px; --scale-round-y: 1px;
+  position: absolute; inset: 0; overflow: clip; line-height: 1; letter-spacing: normal; text-align: initial; transform-origin: 0 0; -webkit-text-size-adjust: none; text-size-adjust: none; forced-color-adjust: none; }
+.textLayer :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0 0; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { --font-height: 0; --scale-x: 1; --rotate: 0deg; z-index: 1;
+  font-size: calc(var(--text-scale-factor) * var(--font-height)); transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
+.textLayer .markedContent { display: contents; }
+.textLayer ::selection { color: transparent; background: rgb(0 90 255 / .28); }
+[data-main-rotation="90"] { transform: rotate(90deg) translateY(-100%); }
+[data-main-rotation="180"] { transform: rotate(180deg) translate(-100%, -100%); }
+[data-main-rotation="270"] { transform: rotate(270deg) translateX(-100%); }
+
+@media (max-width: 999px) {
+  .files { position: absolute; inset: 0 auto 0 0; z-index: 2; width: min(300px, 85%); box-shadow: 8px 0 24px rgb(0 0 0 / .2); }
+}
+@media (max-width: 760px) {
+  .reading #search { display: none; }
+  .reading header { padding-block: 6px; }
+  .reading main { padding: 0; }
+  .bar { flex-wrap: wrap; padding: 4px 8px; }
+  .tools { width: 100%; justify-content: space-between; }
+  .level { min-width: 40px; }
+}

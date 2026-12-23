@@ -1,0 +1,3 @@
+# Keep these byte for byte. Changing line endings would break them.
+vendor/** -text
+*.pdf binary
