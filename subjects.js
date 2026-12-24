@@ -17,7 +17,7 @@ export const SITE = {
   tagline: "Syllabus, notes, PYQs, assignments and books for DTU Software Engineering. No login, no ads.",
   // Storage for the "Drop material" page. Leave empty to keep uploads closed.
   // The key must be the PUBLISHABLE one. Never put a secret or service_role key here.
-  upload: { url: "", key: "" },
+  upload: { url: "https://hlvvovuiyzgmhbovxyhu.supabase.co", key: "sb_publishable_yjV5UKu7OXI_cyfR0mUPMA_OYeo0SAq" },
   branches: [
     { code: "SE", name: "Software Engineering", locked: [1, 3, 5, 6, 7, 8], semesters: {
       1: [

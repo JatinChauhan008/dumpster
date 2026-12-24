@@ -24,8 +24,15 @@ Add them to the subject's `youtube` and `suggestions` lists in `subjects.js`. Th
 ## Drop material page
 
 Uploads go to a private Supabase storage bucket called `drops`. Visitors can add files but can't see or delete them.
-To open it, run `supabase.sql` in a Supabase project, then fill in `upload` in `subjects.js` with the project URL and publishable key.
-Review dropped files in the Supabase dashboard, copy good ones into `public/materials/`, and run `npm run scan`.
+To open it, run `supabase.sql` in a Supabase project, then fill in `upload` in `subjects.js` with the project URL and publishable key. Never use the secret key there.
+
+To see what came in, with descriptions, run this in the Supabase SQL editor:
+
+    select created_at, name as path, user_metadata->>'name' as file, user_metadata->>'description' as description
+    from storage.objects where bucket_id = 'drops' order by created_at desc;
+
+Download files from Storage > drops. Treat them as untrusted: scan them before opening, especially Office and ZIP files. Copy good ones into `public/materials/`, run `npm run scan`, then delete them from `drops` to free up space.
+Uploads stop at about 900 MB waiting for review, or 200 files in an hour. Free Supabase projects can also be paused after a week without activity, which closes uploads until you restore the project in the dashboard.
 
 ## Add subjects
 
