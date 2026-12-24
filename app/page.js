@@ -1,9 +1,10 @@
 import { SITE, branches, only } from "../lib/site";
 import { BranchTile } from "../components/rows";
 import BranchView from "../components/BranchView";
+import Stats from "../components/Stats";
 
 export default function Home() {
-  if (only) return <BranchView branch={only} />;
+  if (only) return <><BranchView branch={only} /><Stats /></>;
   return (
     <>
       <div className="intro">
@@ -11,6 +12,7 @@ export default function Home() {
         <p className="lead">{SITE.tagline}</p>
       </div>
       <ul className="branches">{branches.map((b) => <BranchTile key={b.code} branch={b} />)}</ul>
+      <Stats />
     </>
   );
 }

@@ -44,7 +44,7 @@ main { flex: 1; padding-block: 64px 96px; outline: none; }
 .intro { display: grid; grid-template-columns: 3fr 2fr; gap: 24px 48px; align-items: end; margin-bottom: 56px; }
 h1 + .lead { margin-top: 20px; }
 .intro .lead { margin-top: 0; }
-.lead { max-width: 46ch; color: var(--body); font-size: 1.1rem; }
+.lead { white-space: pre-line; max-width: 46ch; color: var(--body); font-size: 1.1rem; }
 
 .branches, .semesters { display: grid; gap: 12px; margin-inline: -20px; }
 .branches { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
@@ -171,7 +171,7 @@ a.subject:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .status li { padding: 8px 0; overflow-wrap: anywhere; }
 .failed { color: var(--bad); }
 
-.stats { margin-top: 48px; }
+.stats { margin-top: 64px; scroll-margin-top: 12px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin: 0; }
 .tiles div { padding: 18px 22px; background: var(--panel); border-radius: 18px; }
 .tiles dt { color: var(--muted); font-size: .9rem; }
@@ -185,8 +185,7 @@ a.subject:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .ranks span { font-variant-numeric: tabular-nums; }
 .ranks i { grid-column: 1 / -1; height: 8px; background: var(--s1); border-radius: 0 4px 4px 0; }
 
-footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; }
-footer p { flex: 1 1 340px; }
+footer div { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 8px; }
 .live { white-space: nowrap; color: var(--ink); }
 .live::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--s2); border-radius: 50%; }
 footer { padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }

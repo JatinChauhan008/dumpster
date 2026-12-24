@@ -63,9 +63,9 @@ Links from before the move to Next.js, with `#/` in them, still work.
 
 See them at https://dumpster.goatcounter.com. Each page, download and playlist click is counted separately. Your local copy isn't counted. To leave out your own visits, open the live site once with `#toggle-goatcounter` at the end of the address, in each browser you use.
 
-The Stats page (`/stats/`) shows these numbers once "Allow adding visitor counts on your website" is turned on in GoatCounter's settings. They can be up to four hours old.
+The Stats section at the end of the home page shows these numbers once "Allow adding visitor counts on your website" is turned on in GoatCounter's settings. They can be up to four hours old.
 
 ## Live count
 
-The footer and the Stats page show how many people have the site open. Run `supabase-live.sql` once in the SQL editor of the Supabase project to turn it on. Until then the count is left out.
+The footer and the Stats section show how many people have the site open. Run `supabase-live.sql` once in the SQL editor of the Supabase project to turn it on. Until then the count is left out.
 Each visible tab sends a random id once a minute, and ids older than two minutes are deleted on the next request. The footer only shows the count from 5 people up (`LIVE_FROM` in `lib/live.js`). Your local copy shows the count but isn't counted.

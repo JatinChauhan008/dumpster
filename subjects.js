@@ -14,7 +14,7 @@
 //   Semesters with no material are always locked. A locked semester shows only a "Check back soon" line on the home page.
 export const SITE = {
   title: "Dumpster",
-  tagline: "Syllabus, notes, PYQs, assignments and books for DTU Software Engineering. No login, no ads.",
+  tagline: "Syllabus, notes, PYQs, assignments and books for DTU Software Engineering.\nNo login, no ads.",
   // Storage for the "Drop material" page. Leave empty to keep uploads closed.
   // The key must be the PUBLISHABLE one. Never put a secret or service_role key here.
   upload: { url: "https://hlvvovuiyzgmhbovxyhu.supabase.co", key: "sb_publishable_yjV5UKu7OXI_cyfR0mUPMA_OYeo0SAq" },

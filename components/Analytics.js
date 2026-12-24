@@ -11,7 +11,7 @@ const count = (what) => window.goatcounter?.count?.(what); // does nothing if th
 function countedPath(pathname, file) {
   const path = decodeURIComponent(pathname).replace(/\/$/, "");
   if (path === "/read") return findRead(file) ? `/read/${file}` : "/";
-  const known = path === "/drop" || path === "/stats" || branches.some((b) => `/${b.slug}` === path)
+  const known = path === "/drop" || branches.some((b) => `/${b.slug}` === path)
     || subjects.some((s) => !s.closed && (path === `/${s.key}` || path === `/${s.key}/playlists`));
   return known ? path : "/";
 }

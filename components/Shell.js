@@ -45,8 +45,8 @@ export default function Shell({ children }) {
       </header>
       <main id="main" tabIndex={-1}>{query ? <Results query={query} /> : children}</main>
       <footer>
-        <p>Made by students, for students. Not run by or affiliated with DTU. Visits are counted without cookies.</p>
-        <LiveCount /><Link href="/stats/">Stats</Link>
+        <div><Link href="/#stats">Stats</Link><LiveCount /></div>
+        <p>Made by Jatin Chauhan</p>
       </footer>
     </div>
   );

@@ -58,12 +58,14 @@ export default function DropForm() {
       setMessages([...done, { text: `Uploading ${file.name}…` }]);
       try {
         await uploadFile({ file, subject, resource, description: description.trim() });
-        done.push({ text: `${file.name}: received, thank you.` });
+        done.push({ text: `${file.name}: received.` });
       } catch (err) {
         left.push(file); // stays in the list, to try again
         done.push({ failed: true, text: `${file.name}: not uploaded, ${err instanceof TypeError ? "check your connection and try again" : err.message}.` });
       }
     }
+    const sent = files.length - left.length;
+    if (sent) done.push({ text: `Thank you! We'll review ${sent === 1 ? "it and add it" : "them and add them"} to the site.` });
     setMessages(done);
     setFiles(left);
     if (!left.length) setDescription("");

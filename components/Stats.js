@@ -1,11 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { subjects, isOpen, openLink } from "../lib/site";
 import { useLive, LIVE_FROM } from "../lib/live";
 
 // Needs "Allow adding visitor counts on your website" in GoatCounter's settings. The numbers can be four hours old.
-const PERIODS = [["Past 7 days", "?start=week"], ["Past 30 days", "?start=month"], ["All time", ""]];
+const PERIODS = [["Visits, 7 days", "?start=week"], ["Visits, 30 days", "?start=month"], ["Visits, all time", ""]];
 const open = subjects.filter(isOpen);
 
 async function visits(path, period = "") {
@@ -15,38 +15,36 @@ async function visits(path, period = "") {
 }
 const show = (n) => n.toLocaleString("en-IN");
 
+// The end of the home page. The counts are fetched once it is nearly in view.
 export default function Stats() {
   const live = useLive();
   const [data, setData] = useState(); // undefined while loading, null if it failed
+  const box = useRef(null);
   useEffect(() => {
     let left = false;
-    Promise.all([
+    const load = () => Promise.all([
       Promise.all(PERIODS.map(([, period]) => visits("TOTAL", period))),
       Promise.all(open.map(async (s) => ({ subject: s, n: await visits(`/${s.key}`) }))),
     ]).then(([totals, list]) => ({ totals, list: list.sort((a, b) => b.n - a.n) }), () => null)
       .then((d) => { if (!left) setData(d); });
-    return () => { left = true; };
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(); } }, { rootMargin: "400px" });
+    near.observe(box.current);
+    return () => { left = true; near.disconnect(); };
   }, []);
   const most = Math.max(1, ...(data?.list.map((x) => x.n) || []));
 
   return (
-    <div className="stats">
+    <div className="stats" id="stats" ref={box}>
       <section className="group">
-        <h2>Right now</h2>
-        <dl className="tiles">
-          <div><dt>Studying now</dt><dd>{live === null ? "–" : live < LIVE_FROM ? `Under ${LIVE_FROM}` : show(live)}</dd></div>
-        </dl>
-      </section>
-      <section className="group">
-        <h2>Visits</h2>
-        {data === null ? <p className="none">Visit counts can&apos;t be loaded right now. An ad blocker can also hide them.</p> : (
-          <div>
-            <dl className="tiles">
-              {PERIODS.map(([name], i) => <div key={name}><dt>{name}</dt><dd>{data ? show(data.totals[i]) : "–"}</dd></div>)}
-            </dl>
-            <p className="none">Pages opened, downloads and playlist clicks, added together. Updated every few hours.</p>
-          </div>
-        )}
+        <h2>Stats</h2>
+        <div>
+          <dl className="tiles">
+            <div><dt>Studying now</dt><dd>{live === null ? "–" : live < LIVE_FROM ? `Under ${LIVE_FROM}` : show(live)}</dd></div>
+            {data !== null && PERIODS.map(([name], i) => <div key={name}><dt>{name}</dt><dd>{data ? show(data.totals[i]) : "–"}</dd></div>)}
+          </dl>
+          <p className="none">{data === null ? "Visit counts can't be loaded right now. An ad blocker can also hide them."
+            : "Visits are pages opened, downloads and playlist clicks, added together. Updated every few hours."}</p>
+        </div>
       </section>
       {data && (
         <section className="group">
