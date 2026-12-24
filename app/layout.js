@@ -10,7 +10,7 @@ const font = localFont({ src: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2
 export const metadata = {
   title: { default: SITE.title, template: `%s | ${SITE.title}` },
   description: "Free study material for Software Engineering students at DTU. No login, no ads.",
-  icons: { icon: { url: `${BASE}/icon.svg`, type: "image/svg+xml" } },
+  icons: { icon: { url: `${BASE}/icon.png`, type: "image/png", sizes: "64x64" } },
 };
 
 // Runs before the page draws. Sets the theme, so it doesn't flash, and sends old #/ links to their new address.

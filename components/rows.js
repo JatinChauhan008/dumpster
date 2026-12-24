@@ -23,6 +23,11 @@ export function BranchTile({ branch: b }) {
   );
 }
 
+// Opens in the reader if it can, otherwise in a new tab.
+export const FileLink = ({ file: f, children, ...props }) => (canRead(f)
+  ? <Link href={readLink(f)} prefetch={false} {...props}>{children}</Link>
+  : <a href={assetUrl(f.path)} target="_blank" rel="noopener" {...props}>{children}</a>);
+
 export function FileRow({ file: f, where }) {
   const url = assetUrl(f.path);
   const dot = f.name.lastIndexOf(".");
@@ -31,7 +36,7 @@ export function FileRow({ file: f, where }) {
   return (
     <li className="file">
       <div>
-        {canRead(f) ? <Link href={readLink(f)} prefetch={false}>{name}</Link> : <a href={url} target="_blank" rel="noopener">{name}</a>}
+        <FileLink file={f}>{name}</FileLink>
         <small>{type + sizeText(f.size) + (where ? ` · ${where}` : "")}</small>
       </div>
       <a className="download pill" href={url} download={f.name} aria-label={`Download ${f.name}`}>Download</a>

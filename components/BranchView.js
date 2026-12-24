@@ -24,7 +24,7 @@ export default function BranchView({ branch: b }) {
             <section key={n} className={`sem s${(n - 1) % 4 + 1}${open ? "" : " bare"}`}>
               <h2>Semester {n}{!open && <LockIcon />}</h2>
               {!open && <p className="soon">We&apos;re gathering resources for this semester. Check back soon.</p>}
-              {list.length > 0 && <ul>{list.map((s) => <SubjectRow key={s.key} subject={s} />)}</ul>}
+              {open && <ul>{list.map((s) => <SubjectRow key={s.key} subject={s} />)}</ul>}
             </section>
           );
         })}

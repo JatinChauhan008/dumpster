@@ -11,7 +11,7 @@
 //   and playlists can have  note: "Videos 1-6"  as advice to show on the card. Leave it out if there is none.
 //
 // locked = semesters to keep closed even if they have material. Remove a number to open that semester.
-//   Semesters with no material are always locked.
+//   Semesters with no material are always locked. A locked semester shows only a "Check back soon" line on the home page.
 export const SITE = {
   title: "Dumpster",
   tagline: "Syllabus, notes, PYQs, assignments and books for DTU Software Engineering. No login, no ads.",
@@ -19,7 +19,7 @@ export const SITE = {
   // The key must be the PUBLISHABLE one. Never put a secret or service_role key here.
   upload: { url: "https://hlvvovuiyzgmhbovxyhu.supabase.co", key: "sb_publishable_yjV5UKu7OXI_cyfR0mUPMA_OYeo0SAq" },
   branches: [
-    { code: "SE", name: "Software Engineering", locked: [1, 3, 5, 6, 7, 8], semesters: {
+    { code: "SE", name: "Software Engineering", locked: [1, 2, 3, 5, 6, 7, 8], semesters: {
       1: [
         { name: "Mathematics-I", folder: "mathematics-1",
           youtube: [
@@ -161,19 +161,37 @@ export const SITE = {
       ],
       4: [
         { name: "Object Oriented Software Engineering", folder: "object-oriented-software-engineering",
-          youtube: [],
+          youtube: [
+            { title: "Software Engineering (Gate Smashers)", url: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEed7SKZBnC6ypFDWYLRvB2" },
+            { title: "Object Oriented Software Engineering (Education 4u)", url: "https://www.youtube.com/playlist?list=PLrjkTql3jnm_kpRxNK6la_gHuKQ3WI_dL" },
+          ],
           suggestions: [] },
         { name: "Machine Learning", folder: "machine-learning",
-          youtube: [],
+          youtube: [
+            { title: "100 Days of Machine Learning (CampusX)", url: "https://www.youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH" },
+            { title: "Machine Learning (5 Minutes Engineering)", url: "https://www.youtube.com/playlist?list=PLYwpaL_SFmcBhOEPwf5cFwqo5B-cP9G4P" },
+            { unit: 2, title: "Decision Trees (Mahesh Huddar)", url: "https://www.youtube.com/playlist?list=PL4gu8xQu0_5K858LBik5BQfDVutvawEFU" },
+            { unit: 4, title: "Principal Component Analysis (5 Minutes Engineering)", url: "https://www.youtube.com/playlist?list=PLYwpaL_SFmcDiC_4b-ILszCG0bUKX0Tf7" },
+          ],
           suggestions: [] },
         { name: "Computer System and Architecture", folder: "computer-system-and-architecture",
-          youtube: [],
+          youtube: [
+            { title: "Computer Organization and Architecture (Gate Smashers)", url: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX" },
+            { title: "Computer Organization and Architecture (Neso Academy)", url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q" },
+            { title: "Computer Organization and Architecture in One Shot (KnowledgeGATE)", url: "https://www.youtube.com/watch?v=nezosHntjPg" },
+          ],
           suggestions: [] },
         { name: "Database Management Systems", folder: "database-management-systems",
-          youtube: [],
+          youtube: [
+            { title: "DBMS (Jenny's Lectures)", url: "https://www.youtube.com/playlist?list=PLdo5W4Nhv31b33kF46f9aFjoJPOkdlsRc" },
+            { title: "DBMS (Shanu Kuttan CSE Classes)", url: "https://www.youtube.com/playlist?list=PL3R9-um41Jsw8hAUYOfNmWNjUr73H6ee0" },
+          ],
           suggestions: [] },
         { name: "Algorithm Design and Analysis", folder: "algorithm-design-and-analysis",
-          youtube: [],
+          youtube: [
+            { title: "Algorithms (Abdul Bari)", url: "https://www.youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O" },
+            { title: "Data Structures and Algorithms (Jenny's Lectures)", url: "https://www.youtube.com/playlist?list=PLdo5W4Nhv31bbKJzrsKfMpo_grxuLl8LU" },
+          ],
           suggestions: [] },
       ],
       5: [],

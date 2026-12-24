@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SITE, assetUrl } from "../lib/site";
 import Results from "./Results";
+import LiveCount from "./LiveCount";
 
 // The part after the dot, like ".com", is shown in grey.
 const [, siteName, siteEnding] = SITE.title.match(/^(.*?)(\.\w+)?$/);
@@ -33,7 +34,7 @@ export default function Shell({ children }) {
   return (
     <div className="page">
       <header>
-        <Link className="brand" href="/"><img src={assetUrl("icon.svg")} width={28} height={28} alt="" />{siteName}<span>{siteEnding}</span></Link>
+        <Link className="brand" href="/"><img src={assetUrl("logo.png")} width={44} height={44} alt="" />{siteName}<span>{siteEnding}</span></Link>
         <input id="search" type="search" placeholder="Search subjects and files" aria-label="Search subjects and files" autoComplete="off"
           value={text} onChange={(e) => setText(e.target.value)} />
         <button id="theme" type="button" aria-label="Switch between light and dark" onClick={switchTheme}>
@@ -43,7 +44,10 @@ export default function Shell({ children }) {
         <Link className="pill solid" href="/drop/">Drop material</Link>
       </header>
       <main id="main" tabIndex={-1}>{query ? <Results query={query} /> : children}</main>
-      <footer>Made by students, for students. Not run by or affiliated with DTU. Visits are counted without cookies.</footer>
+      <footer>
+        <p>Made by students, for students. Not run by or affiliated with DTU. Visits are counted without cookies.</p>
+        <LiveCount /><Link href="/stats/">Stats</Link>
+      </footer>
     </div>
   );
 }
