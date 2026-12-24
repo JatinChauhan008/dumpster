@@ -1,9 +1,9 @@
-# Makes a PDF copy of every PowerPoint in materials/, so it can be read on the site.
-# Needs PowerPoint. Run after adding a .ppt or .pptx, then run:  node build.js
-#   powershell -ExecutionPolicy Bypass -File previews.ps1
+# Makes a PDF copy of every PowerPoint in public/materials/, so it can be read on the site.
+# Needs PowerPoint. Run after adding a .ppt or .pptx, then run:  npm run scan
+#   powershell -ExecutionPolicy Bypass -File scripts/previews.ps1
 $ErrorActionPreference = 'Stop'
-$materials = Join-Path $PSScriptRoot 'materials'
-$previews = Join-Path $PSScriptRoot 'previews'
+$materials = Join-Path (Split-Path $PSScriptRoot) 'public\materials'
+$previews = Join-Path (Split-Path $PSScriptRoot) 'public\previews'
 
 $todo = @(Get-ChildItem -LiteralPath $materials -Recurse -File |
   Where-Object { $_.Extension -in '.ppt', '.pptx' -and -not $_.Name.StartsWith('~$') } |

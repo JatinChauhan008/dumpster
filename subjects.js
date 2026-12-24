@@ -1,9 +1,9 @@
-// Edit this file to add subjects. Then run:  node build.js
+// Edit this file to add subjects. Then run:  npm run scan
 // The branch has semesters 1 to 8. Add a subject inside the [ ] of its semester, like this:
 //   { name: "Machine Learning", folder: "machine-learning", youtube: [], suggestions: [] },
 //
 //   name        = what students see (change it whenever you like)
-//   folder      = where its files live: materials/<branch code>/sem-N/<folder>/
+//   folder      = where its files live: public/materials/<branch code>/sem-N/<folder>/
 //   youtube     = playlists or single videos, like { title: "Full course", url: "https://www.youtube.com/playlist?list=..." }
 //   suggestions = tips from seniors, like { text: "Start with the PYQs.", by: "Name, batch of 2025" }
 //                 ("by" is optional; separate several entries with commas)
@@ -12,7 +12,7 @@
 //
 // locked = semesters to keep closed even if they have material. Remove a number to open that semester.
 //   Semesters with no material are always locked.
-const SITE = {
+export const SITE = {
   title: "Dumpster",
   tagline: "Syllabus, notes, PYQs, assignments and books for DTU Software Engineering. No login, no ads.",
   // Storage for the "Drop material" page. Leave empty to keep uploads closed.

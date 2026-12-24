@@ -1,0 +1,16 @@
+import { SITE, branches, only } from "../lib/site";
+import { BranchTile } from "../components/rows";
+import BranchView from "../components/BranchView";
+
+export default function Home() {
+  if (only) return <BranchView branch={only} />;
+  return (
+    <>
+      <div className="intro">
+        <h1>Study material <span>for every branch</span></h1>
+        <p className="lead">{SITE.tagline}</p>
+      </div>
+      <ul className="branches">{branches.map((b) => <BranchTile key={b.code} branch={b} />)}</ul>
+    </>
+  );
+}
