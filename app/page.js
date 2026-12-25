@@ -3,6 +3,9 @@ import { BranchTile } from "../components/rows";
 import BranchView from "../components/BranchView";
 import Stats from "../components/Stats";
 
+// "Dumpster" alone is hard to find in a search, so the home page says what it is.
+export const metadata = { title: { absolute: `${SITE.title}: DTU Software Engineering notes and PYQs` } };
+
 export default function Home() {
   if (only) return <><BranchView branch={only} /><Stats /></>;
   return (
