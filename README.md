@@ -61,7 +61,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000/dumpster/.
+Then open http://localhost:3000/.
 
 | Command | What it does |
 | --- | --- |
@@ -109,45 +109,20 @@ git commit -m "Add material"
 git push
 ```
 
-In a new copy of the repository, first set Settings → Pages → Source to **GitHub Actions**. The `/dumpster` part of the address is set in `next.config.js`.
+In a new copy of the repository, first set Settings → Pages → Source to **GitHub Actions**. The site's own domain goes in Custom domain on the same page. After changing it, run the "Publish site" workflow again from the Actions tab, because the address is built into the pages.
 
-## Services
-
-The site itself is only static files. Uploads and counts use two outside services.
-
-### Drop material (Supabase)
-
-Uploads go to a private storage bucket called `drops`. Visitors can add files but can't see or delete them.
-
-To set it up, run `supabase.sql` in the SQL editor of a new Supabase project, then fill in `upload` in `subjects.js` with the project URL and **publishable** key. Never put the secret key there.
-
-To see what came in, run this in the SQL editor:
-
-```sql
-select created_at, name as path, user_metadata->>'name' as file, user_metadata->>'description' as description
-from storage.objects where bucket_id = 'drops' order by created_at desc;
-```
-
-1. Download the files from Storage → drops. Treat them as untrusted and scan them before opening, especially Office and ZIP files.
-2. Copy the good ones into `public/materials/` and [add them](#add-material) as usual.
-3. Delete them from `drops` to free up space.
-
-### Live count (Supabase)
-
-Run `supabase-live.sql` once in the same project. Each visible tab then sends a random id about once a minute, and drops out of the count after two minutes of silence. The number shows from 5 up, which is `LIVE_FROM` in `lib/live.js`.
-
-### Visitor counts (GoatCounter)
+## Visitor counts
 
 Pages, downloads and playlist clicks are counted at https://dumpster.goatcounter.com. The Stats section needs "Allow adding visitor counts on your website" turned on in GoatCounter's settings.
 
-To leave out your own visits, open the live site once with `#toggle-goatcounter` at the end of the address, in each browser you use. Your local copy is never included in either count.
+To leave out your own visits, open the live site once with `#toggle-goatcounter` at the end of the address, in each browser you use. Your local copy is never counted.
 
 ## Troubleshooting
 
 - **A new file doesn't show**: run `npm run scan`, then commit `data/files.json` along with the file.
 - **A PowerPoint file only downloads**: run `npm run previews`, then `npm run scan`.
 - **A semester stays locked**: check that its number isn't in `locked` in `subjects.js`, and that it has at least one file, playlist or tip.
-- **Uploads are refused**: each file can be up to 50 MB. Uploads also stop at about 900 MB waiting for review or 200 files in an hour. Free Supabase projects can be paused after a week without activity, so restore the project in the dashboard if needed.
+- **Uploads are refused**: each file can be up to 50 MB. Uploads also stop at about 900 MB waiting for review or 200 files in an hour.
 - **Visit counts are missing or old**: an ad blocker can hide them, and they can be up to four hours old.
 
 ## Privacy
