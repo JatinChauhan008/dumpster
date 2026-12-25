@@ -4,8 +4,8 @@
 
 <p>Study material for Software Engineering at DTU</p>
 
-<a href="https://jatinchauhan008.github.io/dumpster/"><img alt="Open the site" src="https://img.shields.io/badge/Site-Open-4a92ff"></a>
-<a href="https://jatinchauhan008.github.io/dumpster/drop/"><img alt="Drop material" src="https://img.shields.io/badge/Drop-Material-orange"></a>
+<a href="https://dumpsterdtu.online/"><img alt="Open the site" src="https://img.shields.io/badge/Site-Open-4a92ff"></a>
+<a href="https://dumpsterdtu.online/drop/"><img alt="Drop material" src="https://img.shields.io/badge/Drop-Material-orange"></a>
 <a href="https://dumpster.goatcounter.com"><img alt="Visitor counts" src="https://img.shields.io/badge/Visits-GoatCounter-198754"></a>
 <a href="https://nextjs.org"><img alt="Built with Next.js 16" src="https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs"></a>
 
@@ -137,7 +137,7 @@ Dumpster has no accounts and no ads.
 
 ## Contribution
 
-Have notes, papers or anything else useful? Send them through the [Drop material](https://jatinchauhan008.github.io/dumpster/drop/) page. No account needed.
+Have notes, papers or anything else useful? Send them through the [Drop material](https://dumpsterdtu.online/drop/) page. No account needed.
 
 ## Credits
 
