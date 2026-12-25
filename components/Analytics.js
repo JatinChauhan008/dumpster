@@ -7,6 +7,19 @@ import { branches, subjects, findRead } from "../lib/site";
 // Visitor counts: https://dumpster.goatcounter.com. Searches are never sent, and visits on localhost aren't counted.
 const count = (what) => window.goatcounter?.count?.(what); // does nothing if the script is blocked
 
+// Google Analytics, only on the live site. #toggle-goatcounter turns this off too: GoatCounter remembers it as "skipgc".
+const google = `(() => {
+  try { if (localStorage.getItem("skipgc") === "t") return; } catch {}
+  if (location.hostname !== "dumpsterdtu.online") return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-M87465FK";
+  document.head.append(s);
+})();`;
+
 // The same names as before the move to Next.js, so the counts carry on. Unknown pages count as "/".
 function countedPath(pathname, file) {
   const path = decodeURIComponent(pathname).replace(/\/$/, "");
@@ -47,6 +60,7 @@ export default function Analytics() {
       <Suspense><PageCounts ready={ready} /></Suspense>
       <Script src="https://gc.zgo.at/count.js" data-goatcounter="https://dumpster.goatcounter.com/count"
         data-goatcounter-settings='{"no_onload":true,"no_events":true}' onReady={() => setReady(true)} />
+      <Script id="google-analytics" dangerouslySetInnerHTML={{ __html: google }} />
     </>
   );
 }

@@ -115,7 +115,9 @@ In a new copy of the repository, first set Settings → Pages → Source to **Gi
 
 Pages, downloads and playlist clicks are counted at https://dumpster.goatcounter.com. The Stats section needs "Allow adding visitor counts on your website" turned on in GoatCounter's settings.
 
-To leave out your own visits, open the live site once with `#toggle-goatcounter` at the end of the address, in each browser you use. Your local copy is never counted.
+[Google Analytics](https://analytics.google.com) counts visits too. Its tag is in `components/Analytics.js`.
+
+To leave out your own visits, open the live site once with `#toggle-goatcounter` at the end of the address, in each browser you use. That turns off both counters. Your local copy is never counted.
 
 ## Troubleshooting
 
@@ -130,6 +132,7 @@ To leave out your own visits, open the live site once with `#toggle-goatcounter`
 Dumpster has no accounts and no ads.
 
 - **Visits** are counted with [GoatCounter](https://www.goatcounter.com/): the pages opened, files downloaded and playlists clicked. Searches are never sent.
+- **Google Analytics** also counts visits. It uses cookies to recognise returning visitors, and tells Google the pages opened, links clicked, files downloaded, device type and rough location.
 - **The live count** sends [Supabase](https://supabase.com/) a random id for each open tab. The id is forgotten when the tab closes.
 - **Dropped files** are sent to Supabase with their name and description. Only the site's owner can see them.
 - **Playlist pictures** are loaded from YouTube.
